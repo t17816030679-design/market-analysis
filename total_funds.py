@@ -44,7 +44,8 @@ def monzo_total_gbp():
             raise ValueError(f"Monzo 账户 {acc['id']} 币种为 {bal['currency']}，未处理换汇")
         amount = bal["total_balance"] / 100  # 便士 -> 英镑
         total += amount
-        details.append((acc.get("description") or acc.get("type", "account"), amount))
+        label = {"uk_retail": "当前账户", "uk_retail_joint": "联名账户"}.get(acc.get("type"), acc.get("type", "账户"))
+        details.append((f"{label}(含Pots)", amount))
     return total, details
 
 
