@@ -1,0 +1,269 @@
+"""Daily paper trading: many small bets on live Polymarket markets, settled on real outcomes.
+
+    python -m polymarket.paper run          # settle finished bets, place today's bets, write report
+    python -m polymarket.paper settle|predict|report
+
+No real money moves. Bets are priced at the live best ask (what a market order would pay)
+plus the market's real taker fee, so results should be close to what real trading would get.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import hashlib
+import random
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import pandas as pd
+
+from . import api
+from .backtest import HORIZONS
+from .model import fee, parse_event
+from .report import fmt, summarize
+from .strategies import STRATEGIES
+
+ROOT = Path(__file__).resolve().parent.parent / "data"
+POS = ROOT / "paper" / "positions.csv"
+ACCOUNT = ROOT / "paper" / "account.json"
+BT = ROOT / "backtest" / "trades.csv.gz"
+COLS = ["bet_id", "opened_at", "market_id", "question", "top", "sub", "horizon_h", "strategy",
+        "side_idx", "side", "mid_price", "exec_price", "shares", "stake", "fee", "end_ts",
+        "status", "won", "pnl", "settled_at"]
+
+
+def load() -> pd.DataFrame:
+    if POS.exists():
+        return pd.read_csv(POS, dtype={"market_id": str, "bet_id": str})
+    return pd.DataFrame(columns=COLS)
+
+
+def save(df: pd.DataFrame):
+    POS.parent.mkdir(parents=True, exist_ok=True)
+    df[COLS].to_csv(POS, index=False)
+
+
+def account(start_cash: float | None = None) -> dict:
+    """Bankroll state; created on first run with start_cash."""
+    if ACCOUNT.exists():
+        return json.loads(ACCOUNT.read_text())
+    acc = {"start_cash": start_cash or 100_000.0,
+           "created": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    ACCOUNT.parent.mkdir(parents=True, exist_ok=True)
+    ACCOUNT.write_text(json.dumps(acc, indent=2))
+    return acc
+
+
+def balances(df: pd.DataFrame, acc: dict) -> dict:
+    stake = pd.to_numeric(df["stake"], errors="coerce").fillna(0)
+    fees = pd.to_numeric(df["fee"], errors="coerce").fillna(0)
+    pnl = pd.to_numeric(df["pnl"], errors="coerce").fillna(0)
+    settled = df["status"].isin(["won", "lost", "void"])
+    is_open = df["status"] == "open"
+    cash = acc["start_cash"] - (stake + fees).sum() + (pnl + stake + fees)[settled].sum()
+    at_risk = stake[is_open].sum()
+    equity = cash + at_risk  # open bets marked at cost
+    return dict(cash=cash, at_risk=at_risk, equity=equity, realized=pnl[settled].sum(),
+                fees_paid=fees.sum())
+
+
+def fill(token: str, budget: float, max_slip: float = 0.02):
+    """Market-buy up to `budget` USDC by walking the live ask book, at most max_slip above best ask.
+    Returns (shares, cost, avg_price) or None."""
+    try:
+        asks = api.book_asks(token)
+    except Exception:
+        return None
+    if not asks:
+        return None
+    limit = asks[0][0] + max_slip
+    shares = cost = 0.0
+    for px, size in asks:
+        if px > limit or cost >= budget:
+            break
+        take = min(size, (budget - cost) / px)
+        shares += take
+        cost += take * px
+    if shares < 5:  # Polymarket minimum order size
+        return None
+    return shares, cost, cost / shares
+
+
+def now() -> float:
+    return time.time()
+
+
+def settle(df: pd.DataFrame) -> pd.DataFrame:
+    open_ = df[(df["status"] == "open") & (df["end_ts"].astype(float) < now())]
+    cache, n = {}, 0
+    for i, row in open_.iterrows():
+        mid = row["market_id"]
+        if mid not in cache:
+            try:
+                cache[mid] = api.market(mid)
+            except Exception:
+                cache[mid] = None
+        m = cache[mid]
+        if not m or not m.get("closed"):
+            continue
+
+        try:
+            final = float(json.loads(m["outcomePrices"])[int(row["side_idx"])])
+        except (ValueError, KeyError, IndexError, TypeError):
+            continue
+        if 0.02 < final < 0.98 and final != 0.5:
+            continue  # closed but not cleanly resolved yet (0.5 = official 50/50 split)
+        payout = float(row["shares"]) * final
+        df.at[i, "pnl"] = round(payout - float(row["stake"]) - float(row["fee"]), 5)
+        df.at[i, "won"] = int(final >= 0.5)
+        df.at[i, "status"] = "won" if final >= 0.99 else "lost" if final <= 0.01 else "void"
+        df.at[i, "settled_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        n += 1
+    print(f"settled {n} bets")
+    return df
+
+
+def backtest_scores() -> dict:
+    """ROI by (strategy, top, horizon) from the backtest, shrunk toward 0 for small samples."""
+    if not BT.exists():
+        return {}
+    bt = pd.read_csv(BT)
+    s = summarize(bt, ["strategy", "top", "horizon_h"], min_n=20)
+    return {k: r["roi"] * r["n"] / (r["n"] + 200) for k, r in s.iterrows()}
+
+
+def predict(df: pd.DataFrame, max_bets: int, min_vol: float, explore: float, max_hours: int,
+            bet_pct: float, acc: dict):
+    t0 = now()
+    fmt_ = "%Y-%m-%dT%H:%M:%SZ"
+    lo = datetime.fromtimestamp(t0, timezone.utc)
+    evs = api.events(False, lo.strftime(fmt_), (lo + timedelta(hours=max_hours + 24)).strftime(fmt_))
+    scores = backtest_scores()
+    done = set(zip(df["market_id"].astype(str), df["strategy"]))
+    rng = random.Random(int(t0 // 86400))
+    cands = []
+    for ev in evs:
+        ms = [m for m in parse_event(ev) if m.accepting and not m.closed and m.volume >= min_vol]
+        ms.sort(key=lambda m: -m.volume)
+        for m in ms[:2]:
+            hrs = (m.end - t0) / 3600
+            if not 0.5 <= hrs <= max_hours or m.best_ask is None or m.best_bid is None:
+                continue
+            if m.best_ask - m.best_bid > 0.05 or m.best_bid <= 0:
+                continue
+            p = (m.best_ask + m.best_bid) / 2
+            p_prev = p - m.day_change if m.day_change is not None else None
+            h = min(HORIZONS, key=lambda x: abs(x - hrs))
+            for name, strat in STRATEGIES.items():
+                if (m.id, name) in done:
+                    continue
+                side = strat(m, p, p_prev)
+                if side is None:
+                    continue
+                px = m.best_ask if side == 0 else round(1 - m.best_bid, 4)
+                if not 0.01 <= px <= 0.99:
+                    continue
+                cands.append(dict(m=m, strategy=name, side=side, mid=p if side == 0 else 1 - p,
+                                  px=px, h=h, score=scores.get((name, m.top, h), 0.0)))
+    # exploit: best backtest scores; explore: random spread across strategies x categories
+    n_exploit = int(max_bets * (1 - explore)) if scores else 0
+    good = sorted([c for c in cands if c["score"] > 0], key=lambda c: -c["score"])
+    picked, seen_m = [], set()
+    for c in good:
+        if len(picked) >= n_exploit:
+            break
+        if (c["m"].id, c["strategy"]) not in seen_m:
+            picked.append(c); seen_m.add((c["m"].id, c["strategy"]))
+    rest = [c for c in cands if (c["m"].id, c["strategy"]) not in seen_m]
+    # stratify exploration over (strategy, top) so every cell gets data
+    buckets: dict = {}
+    for c in rest:
+        buckets.setdefault((c["strategy"], c["m"].top), []).append(c)
+    for b in buckets.values():
+        rng.shuffle(b)
+    keys = list(buckets)
+    rng.shuffle(keys)
+    while len(picked) < max_bets and any(buckets.values()):
+        for k in keys:
+            if buckets[k] and len(picked) < max_bets:
+                picked.append(buckets[k].pop())
+
+    ts = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    bal = balances(df, acc)
+    budget = bal["equity"] * bet_pct          # e.g. 0.1% of equity per bet
+    cash = bal["cash"]
+    rows = []
+    for c in picked:
+        m = c["m"]
+        if cash < budget * 1.1:
+            print("out of cash, stopping")
+            break
+        f = fill(m.tokens[c["side"]], budget)
+        if f is None:
+            continue
+        shares, stake, px = f
+        stake, px = round(stake, 2), round(px, 4)
+        cash -= stake
+        bid = hashlib.md5(f"{m.id}|{c['strategy']}|{ts}".encode()).hexdigest()[:12]
+        rows.append(dict(bet_id=bid, opened_at=ts, market_id=m.id, question=m.question[:120],
+                         top=m.top, sub=m.sub, horizon_h=c["h"], strategy=c["strategy"],
+                         side_idx=c["side"], side=m.outcomes[c["side"]], mid_price=round(c["mid"], 4),
+                         exec_price=px, shares=round(shares, 4), stake=stake,
+                         fee=round(fee(shares, px, m.fee_rate, m.fee_exp), 5), end_ts=int(m.end),
+                         status="open", won="", pnl="", settled_at=""))
+    print(f"candidates {len(cands)}, placed {len(rows)} paper bets "
+          f"(${sum(r['stake'] for r in rows):,.2f}, target ${budget:,.0f}/bet)")
+    return pd.concat([df, pd.DataFrame(rows)], ignore_index=True) if rows else df
+
+
+def report(df: pd.DataFrame, acc: dict):
+    out = ROOT / "paper" / "report.md"
+    b = balances(df, acc)
+    s = df[df["status"].isin(["won", "lost", "void"])].copy()
+    o = df[df["status"] == "open"]
+    md = [f"# Polymarket paper trading — ${acc['start_cash']:,.0f} account\n",
+          f"| start | equity | return | cash | in open bets | realized PnL | fees paid |\n|---|---|---|---|---|---|---|\n"
+          f"| ${acc['start_cash']:,.0f} | ${b['equity']:,.2f} | {b['equity'] / acc['start_cash'] - 1:+.2%} | "
+          f"${b['cash']:,.2f} | ${b['at_risk']:,.2f} | ${b['realized']:+,.2f} | ${b['fees_paid']:,.2f} |\n",
+          f"Updated {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC · open bets: {len(o)} (${o['stake'].astype(float).sum():.2f}) · "
+          f"settled: {len(s)}\n"]
+    if not s.empty:
+        for c in ["pnl", "stake", "exec_price", "won"]:
+            s[c] = s[c].astype(float)
+        s["day"] = s["opened_at"].str[:10]
+        tot = s["pnl"].sum()
+        md += [f"**Total PnL ${tot:+.2f} on ${s['stake'].sum():.2f} staked → ROI {tot / s['stake'].sum():+.1%}**\n",
+               "\n## By strategy\n", fmt(summarize(s, ["strategy"])),
+               "\n## By category\n", fmt(summarize(s, ["top"])),
+               "\n## By sub-category (n ≥ 10)\n", fmt(summarize(s, ["top", "sub"], 10)),
+               "\n## Strategy × category (n ≥ 10)\n", fmt(summarize(s, ["strategy", "top"], 10)),
+               "\n## By horizon\n", fmt(summarize(s, ["horizon_h"])),
+               "\n## Daily (by day bet was placed)\n", fmt(summarize(s, ["day"]).sort_index())]
+    out.write_text("\n".join(md))
+    print(f"wrote {out}")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("cmd", choices=["run", "settle", "predict", "report"])
+    ap.add_argument("--max-bets", type=int, default=200)
+    ap.add_argument("--min-vol", type=float, default=2000)
+    ap.add_argument("--explore", type=float, default=0.4, help="share of bets spread randomly to keep learning")
+    ap.add_argument("--max-hours", type=int, default=72)
+    ap.add_argument("--bankroll", type=float, default=100_000, help="starting cash (first run only)")
+    ap.add_argument("--bet-pct", type=float, default=0.001, help="stake per bet as share of equity")
+    a = ap.parse_args()
+    acc = account(a.bankroll)
+    df = load()
+    if a.cmd in ("run", "settle"):
+        df = settle(df)
+    if a.cmd in ("run", "predict"):
+        df = predict(df, a.max_bets, a.min_vol, a.explore, a.max_hours, a.bet_pct, acc)
+    if a.cmd != "report":
+        save(df)
+    report(df, acc)
+
+
+if __name__ == "__main__":
+    main()
