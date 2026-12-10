@@ -7,7 +7,7 @@ b46a19f6abf0,2026-12-10T04:26:27+00:00,7676436,Map Handicap: FURIA (-1.5) vs Spi
 2524ac9d7cfb,2026-12-10T04:26:27+00:00,7591177,Will NVIDIA (NVDA) finish week of December 7 above $145?,Economy,Multi Strikes,24,longshot_02_15,0,Yes,0.145,0.16,12.5,2.0,0.01344,1797022800,open,,,
 dde91811e456,2026-12-10T04:26:27+00:00,7681694,Bitcoin Up or Down on December 10?,Crypto,UpDown,6,fav_70_85,1,Down,0.84,0.87,5.05,4.39,0.00497,1796922000,open,,,
 68aaba6dddef,2026-12-10T04:26:27+00:00,7481291,Will Atalanta BC win on 2026-12-10?,Sports,Soccer,6,buy_no,1,No,0.355,0.36,5.5556,2.0,0.02304,1796924700,open,,,
-5efa42b409c2,2026-12-10T04:26:27+00:00,7653232,Map Handicap: G2 (-1.5) vs NIP (+1.5),Esports,counter strike 2,6,dog_30_45,0,G2,0.315,0.32,6.25,2.0,0.02176,1796893200,open,,,
+5efa42b409c2,2026-12-10T04:26:27+00:00,7653232,Map Handicap: G2 (-1.5) vs NIP (+1.5),Esports,counter strike 2,6,dog_30_45,0,G2,0.315,0.32,6.25,2.0,0.02176,1796893200,won,1,4.22824,2026-12-10T14:47:44+00:00
 0d914d5f3b8c,2026-12-10T04:26:27+00:00,7515205,Will Sugiono be the next Vice President of Indonesia?,Politics,Elections,72,longshot_02_15,1,No,0.075,0.09,22.2222,2.0,0.00164,1797051540,open,,,
 bb2f7fa5f2d9,2026-12-10T04:26:27+00:00,7673827,Will the highest temperature in Milan be 11°C or higher on December 10?,Weather,Highest temperature,6,fav_85_95,0,Yes,0.86,0.8801,5.0494,4.44,0.00469,1796904000,open,,,
 b6ded8b44ceb,2026-12-10T04:26:27+00:00,7666569,Dota 2: Team Liquid vs LGD Gaming (BO3) - DreamLeague Playoffs,Esports,Dota 2,6,fav_70_85,0,Team Liquid,0.775,0.78,5.05,3.94,0.0338,1796900400,open,,,
@@ -28,7 +28,7 @@ fa80800c5c00,2026-12-10T04:26:27+00:00,7611449,"Will the price of Bitcoin be abo
 9911ffb034c7,2026-12-10T04:26:27+00:00,7697321,Will the highest temperature in Wellington be 19°C on December 11?,Weather,Highest temperature,24,buy_yes,0,Yes,0.205,0.22,9.0909,2.0,0.00343,1796990400,open,,,
 4abb7fef49c2,2026-12-10T04:26:27+00:00,7571969,FK Livyi Bereh vs. FK Dynamo Kyiv: Both Teams to Score,Sports,Soccer,72,momentum_24h,0,Yes,0.485,0.5,5.05,2.52,0.03156,1797073200,open,,,
 c0c4a2e4249b,2026-12-10T04:26:27+00:00,7675657,Will the highest temperature in Mexico City be 23°C on December 10?,Weather,Highest temperature,6,longshot_02_15,0,Yes,0.065,0.0729,17.0,1.24,0.00084,1796904000,open,,,
-c37ccf291141,2026-12-10T04:26:27+00:00,7696602,"Bitcoin Up or Down - December 9, 11:00PM-12:00AM ET",Crypto,UpDown 1H,1,coin_flip,1,Down,0.515,0.55,5.05,2.78,0.00687,1796878800,won,1,2.26313,2026-12-10T08:23:38+00:00
+c37ccf291141,2026-12-10T04:26:27+00:00,7696602,"Bitcoin Up or Down - December 9, 11:00PM-12:00AM ET",Crypto,UpDown 1H,1,coin_flip,1,Down,0.515,0.55,5.05,2.78,0.00687,1796878800,won,1.0,2.26313,2026-12-10T08:23:38+00:00
 85487e44c405,2026-12-10T04:26:27+00:00,7673770,Will the highest temperature in Tel Aviv be 18°C on December 10?,Weather,Highest temperature,6,momentum_24h,1,No,0.865,0.89,5.05,4.49,0.0044,1796904000,open,,,
 6ddb00295635,2026-12-10T04:26:27+00:00,7697208,Will the highest temperature in Warsaw be 5°C on December 11?,Weather,Highest temperature,24,buy_no,1,No,0.54,0.55,5.05,2.78,0.00687,1796990400,open,,,
 79cab40382a5,2026-12-10T04:26:27+00:00,7415553,Knicks vs. Hornets,Sports,NBA,24,reversal_24h,0,Knicks,0.625,0.63,5.05,3.18,0.03708,1796947200,open,,,
@@ -129,7 +129,7 @@ f398c68a0884,2026-12-10T08:24:01+00:00,7494367,"Will Donald Trump post 80-99 Tru
 53969f5aff71,2026-12-10T08:24:01+00:00,7698915,Will the highest temperature in Houston be between 66-67°F on December 11?,Weather,Highest temperature,24,coin_flip,1,No,0.69,0.71,5.05,3.59,0.00738,1796990400,open,,,
 20e2aeab02af,2026-12-10T08:24:01+00:00,7564766,"Will Trump's approval rating be at least 39.0 on December 11, 2026?",Politics,Politics,24,fav_95_99,1,No,0.978,0.982,5.05,4.96,0.00088,1797051540,open,,,
 e18493fc9314,2026-12-10T08:24:01+00:00,7710644,Air Force Falcons vs. Austin Peay Governors: O/U 165.5,Sports,NCAA Basketball,24,coin_flip,0,Over,0.54,0.55,5.05,2.78,0.03437,1796950800,open,,,
-5db8328c925a,2026-12-10T08:24:01+00:00,7699216,"Bitcoin Up or Down - December 10, 3:00AM-4:00AM ET",Crypto,UpDown 1H,1,reversal_24h,0,Up,0.195,0.19,10.5382,2.0,0.00308,1796893200,open,,,
+5db8328c925a,2026-12-10T08:24:01+00:00,7699216,"Bitcoin Up or Down - December 10, 3:00AM-4:00AM ET",Crypto,UpDown 1H,1,reversal_24h,0,Up,0.195,0.19,10.5382,2.0,0.00308,1796893200,lost,0,-2.00308,2026-12-10T14:47:45+00:00
 dedc818f68ac,2026-12-10T08:24:01+00:00,7565595,Will Udinese Calcio vs. Frosinone Calcio end in a draw?,Sports,Soccer,24,dog_15_30,0,Yes,0.245,0.25,8.009,2.0,0.01877,1797018300,open,,,
 09c066f328e6,2026-12-10T08:24:01+00:00,7701826,S&P 500 (SPX) Up or Down on December 10?,Economy,Up or Down,6,fav_70_85,1,Down,0.715,0.74,5.05,3.74,0.03595,1796936400,open,,,
 e8a06171dbed,2026-12-10T08:24:01+00:00,7655836,Spread: El Ahly SC (-1.5),Sports,Soccer,6,momentum_24h,0,El Ahly SC,0.42,0.43,5.05,2.17,0.02661,1796925600,open,,,
