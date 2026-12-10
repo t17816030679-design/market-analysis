@@ -10,14 +10,14 @@
 | `polymarket/model.py` | 市场解析、板块分类（Crypto/Sports/Esports/Politics/Economy/Weather/Tech/Culture + 子板块）、真实 taker 手续费 |
 | `polymarket/strategies.py` | 12 个简单透明的策略：买热门(分价位)、买冷门、买 longshot、只买 No / 只买 Yes、24h 动量 / 反转、抛硬币基准 |
 | `polymarket/backtest.py` | 历史回测：在已结算市场上，模拟开赛/截止前 1/6/24/72 小时下注，含滑点+手续费；前 2/3 天选策略、后 1/3 天做样本外验证 |
-| `polymarket/paper.py` | 每日模拟盘：结算到期的注 → 下今天的注（默认 200 注，默认 $100,000 模拟资金，每注 = 权益的 0.1%（约 $100），按真实盘口逐档成交）→ 生成报告 |
+| `polymarket/paper.py` | 每日模拟盘：结算到期的注 → 下今天的注（默认 $1,000 模拟资金，每天最多 100 注，每注 = 权益的 0.2%（约 $2，不足 5 股最小下单量时补到 5 股），按真实盘口逐档成交）→ 生成报告 |
 
 ## 用法
 
 ```bash
 pip install -r requirements.txt
 python -m polymarket.backtest --days 45      # 回测 -> data/backtest/report.md
-python -m polymarket.paper run               # 每日运行（首次运行创建 $100k 账户，--bankroll 可改） -> data/paper/report.md
+python -m polymarket.paper run               # 每日运行（首次运行创建 $1,000 账户，--bankroll 可改） -> data/paper/report.md
 ```
 
 `paper run` 的选注逻辑：60% 的注投给回测里 ROI 为正的 (策略, 板块, 时间窗口) 组合（按样本量做收缩），40% 均匀随机分配到所有 策略×板块 继续探索，这样数据会每天积累、结论会不断更新。

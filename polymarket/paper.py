@@ -48,7 +48,7 @@ def account(start_cash: float | None = None) -> dict:
     """Bankroll state; created on first run with start_cash."""
     if ACCOUNT.exists():
         return json.loads(ACCOUNT.read_text())
-    acc = {"start_cash": start_cash or 100_000.0,
+    acc = {"start_cash": start_cash or 1_000.0,
            "created": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     ACCOUNT.parent.mkdir(parents=True, exist_ok=True)
     ACCOUNT.write_text(json.dumps(acc, indent=2))
@@ -78,6 +78,7 @@ def fill(token: str, budget: float, max_slip: float = 0.02):
     if not asks:
         return None
     limit = asks[0][0] + max_slip
+    budget = max(budget, 5 * asks[0][0] * 1.01)  # Polymarket minimum order = 5 shares
     shares = cost = 0.0
     for px, size in asks:
         if px > limit or cost >= budget:
@@ -196,7 +197,7 @@ def predict(df: pd.DataFrame, max_bets: int, min_vol: float, explore: float, max
     rows = []
     for c in picked:
         m = c["m"]
-        if cash < budget * 1.1:
+        if cash < max(budget, 5.0) * 1.1:
             print("out of cash, stopping")
             break
         f = fill(m.tokens[c["side"]], budget)
@@ -247,12 +248,12 @@ def report(df: pd.DataFrame, acc: dict):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["run", "settle", "predict", "report"])
-    ap.add_argument("--max-bets", type=int, default=200)
+    ap.add_argument("--max-bets", type=int, default=100)
     ap.add_argument("--min-vol", type=float, default=2000)
     ap.add_argument("--explore", type=float, default=0.4, help="share of bets spread randomly to keep learning")
     ap.add_argument("--max-hours", type=int, default=72)
-    ap.add_argument("--bankroll", type=float, default=100_000, help="starting cash (first run only)")
-    ap.add_argument("--bet-pct", type=float, default=0.001, help="stake per bet as share of equity")
+    ap.add_argument("--bankroll", type=float, default=1_000, help="starting cash (first run only)")
+    ap.add_argument("--bet-pct", type=float, default=0.002, help="stake per bet as share of equity")
     a = ap.parse_args()
     acc = account(a.bankroll)
     df = load()
