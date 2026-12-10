@@ -36,7 +36,10 @@ COLS = ["bet_id", "opened_at", "market_id", "question", "top", "sub", "horizon_h
 
 def load() -> pd.DataFrame:
     if POS.exists():
-        return pd.read_csv(POS, dtype={"market_id": str, "bet_id": str})
+        df = pd.read_csv(POS, dtype={"market_id": str, "bet_id": str})
+        for c in ("won", "pnl", "settled_at", "status"):  # empty until settled -> keep as object
+            df[c] = df[c].astype(object)
+        return df
     return pd.DataFrame(columns=COLS)
 
 
