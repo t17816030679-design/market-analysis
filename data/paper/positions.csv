@@ -1,30 +1,30 @@
 bet_id,opened_at,market_id,question,top,sub,horizon_h,strategy,side_idx,side,mid_price,exec_price,shares,stake,fee,end_ts,status,won,pnl,settled_at
 b46a19f6abf0,2026-12-10T04:26:27+00:00,7676436,Map Handicap: FURIA (-1.5) vs Spirit (+1.5),Esports,counter strike 2,24,dog_15_30,0,FURIA,0.275,0.29,6.8966,2.0,0.02059,1796990400,open,,,
-42c50966aa9f,2026-12-10T04:26:27+00:00,7004034,Will annual inflation be 3.8% in November?,Economy,Economy,6,reversal_24h,1,No,0.785,0.8,5.05,4.04,0.00646,1796909400,open,,,
+42c50966aa9f,2026-12-10T04:26:27+00:00,7004034,Will annual inflation be 3.8% in November?,Economy,Economy,6,reversal_24h,1,No,0.785,0.8,5.05,4.04,0.00646,1796909400,won,1,1.00354,2026-12-10T20:44:22+00:00
 3c0614b5de49,2026-12-10T04:26:27+00:00,7674943,Will the highest temperature in Dallas be between 64-65°F on December 10?,Weather,Highest temperature,6,reversal_24h,0,Yes,0.275,0.29,6.8963,2.0,0.00412,1796904000,open,,,
-47c7f6be3c6e,2026-12-10T04:26:27+00:00,7705637,Dota 2: Team Yandex vs 1win (BO3) - DreamLeague Playoffs,Esports,Dota 2,6,coin_flip,1,1win,0.215,0.22,9.0909,2.0,0.01716,1796913000,open,,,
-6b35e6269872,2026-12-10T04:26:27+00:00,6971966,Will November 2026 Core CPI YoY be 2.9%?,Economy,Economy,6,fav_55_70,1,No,0.56,0.58,5.05,2.93,0.00714,1796909400,open,,,
+47c7f6be3c6e,2026-12-10T04:26:27+00:00,7705637,Dota 2: Team Yandex vs 1win (BO3) - DreamLeague Playoffs,Esports,Dota 2,6,coin_flip,1,1win,0.215,0.22,9.0909,2.0,0.01716,1796913000,lost,0,-2.01716,2026-12-10T20:44:22+00:00
+6b35e6269872,2026-12-10T04:26:27+00:00,6971966,Will November 2026 Core CPI YoY be 2.9%?,Economy,Economy,6,fav_55_70,1,No,0.56,0.58,5.05,2.93,0.00714,1796909400,lost,0,-2.93714,2026-12-10T20:44:22+00:00
 2524ac9d7cfb,2026-12-10T04:26:27+00:00,7591177,Will NVIDIA (NVDA) finish week of December 7 above $145?,Economy,Multi Strikes,24,longshot_02_15,0,Yes,0.145,0.16,12.5,2.0,0.01344,1797022800,open,,,
-dde91811e456,2026-12-10T04:26:27+00:00,7681694,Bitcoin Up or Down on December 10?,Crypto,UpDown,6,fav_70_85,1,Down,0.84,0.87,5.05,4.39,0.00497,1796922000,open,,,
+dde91811e456,2026-12-10T04:26:27+00:00,7681694,Bitcoin Up or Down on December 10?,Crypto,UpDown,6,fav_70_85,1,Down,0.84,0.87,5.05,4.39,0.00497,1796922000,won,1,0.65503,2026-12-10T20:44:22+00:00
 68aaba6dddef,2026-12-10T04:26:27+00:00,7481291,Will Atalanta BC win on 2026-12-10?,Sports,Soccer,6,buy_no,1,No,0.355,0.36,5.5556,2.0,0.02304,1796924700,open,,,
-5efa42b409c2,2026-12-10T04:26:27+00:00,7653232,Map Handicap: G2 (-1.5) vs NIP (+1.5),Esports,counter strike 2,6,dog_30_45,0,G2,0.315,0.32,6.25,2.0,0.02176,1796893200,won,1,4.22824,2026-12-10T14:47:44+00:00
+5efa42b409c2,2026-12-10T04:26:27+00:00,7653232,Map Handicap: G2 (-1.5) vs NIP (+1.5),Esports,counter strike 2,6,dog_30_45,0,G2,0.315,0.32,6.25,2.0,0.02176,1796893200,won,1.0,4.22824,2026-12-10T14:47:44+00:00
 0d914d5f3b8c,2026-12-10T04:26:27+00:00,7515205,Will Sugiono be the next Vice President of Indonesia?,Politics,Elections,72,longshot_02_15,1,No,0.075,0.09,22.2222,2.0,0.00164,1797051540,open,,,
 bb2f7fa5f2d9,2026-12-10T04:26:27+00:00,7673827,Will the highest temperature in Milan be 11°C or higher on December 10?,Weather,Highest temperature,6,fav_85_95,0,Yes,0.86,0.8801,5.0494,4.44,0.00469,1796904000,open,,,
-b6ded8b44ceb,2026-12-10T04:26:27+00:00,7666569,Dota 2: Team Liquid vs LGD Gaming (BO3) - DreamLeague Playoffs,Esports,Dota 2,6,fav_70_85,0,Team Liquid,0.775,0.78,5.05,3.94,0.0338,1796900400,open,,,
+b6ded8b44ceb,2026-12-10T04:26:27+00:00,7666569,Dota 2: Team Liquid vs LGD Gaming (BO3) - DreamLeague Playoffs,Esports,Dota 2,6,fav_70_85,0,Team Liquid,0.775,0.78,5.05,3.94,0.0338,1796900400,won,1,1.0762,2026-12-10T20:44:22+00:00
 39479fe0b7be,2026-12-10T04:26:27+00:00,7611446,"Will the price of Ethereum be between $1,200 and $1,300 on December 12?",Crypto,Other,72,longshot_02_15,0,Yes,0.044,0.059,33.8983,2.0,0.00111,1797094800,open,,,
 0bba03828dc1,2026-12-10T04:26:27+00:00,7673428,Will the highest temperature in Warsaw be 3°C on December 10?,Weather,Highest temperature,6,dog_30_45,0,Yes,0.32,0.34,5.8824,2.0,0.00449,1796904000,open,,,
 4b65a04a46d4,2026-12-10T04:26:27+00:00,7479315,Will Jagiellonia Białystok win on 2026-12-10?,Sports,Soccer,6,fav_70_85,1,No,0.805,0.81,5.05,4.09,0.03148,1796924700,open,,,
 fb0b901ae38d,2026-12-10T04:26:27+00:00,7698335,Spurs vs. Celtics,Sports,NBA,24,fav_55_70,0,Spurs,0.585,0.59,5.05,2.98,0.03604,1797037200,open,,,
 fa80800c5c00,2026-12-10T04:26:27+00:00,7611449,"Will the price of Bitcoin be above $42,000 on December 12?",Crypto,Strikes,72,fav_95_99,0,Yes,0.967,0.977,5.05,4.93,0.00111,1797094800,open,,,
-6316b63099a9,2026-12-10T04:26:27+00:00,7678950,Valorant: Leviatán Esports vs Trace Esports (BO5) - VALORANT Radiant International Invitational Playoffs,Esports,Valorant,6,longshot_02_15,1,Trace Esports,0.0465,0.053,37.7358,2.0,0.00502,1796893200,open,,,
+6316b63099a9,2026-12-10T04:26:27+00:00,7678950,Valorant: Leviatán Esports vs Trace Esports (BO5) - VALORANT Radiant International Invitational Playoffs,Esports,Valorant,6,longshot_02_15,1,Trace Esports,0.0465,0.053,37.7358,2.0,0.00502,1796893200,lost,0,-2.00502,2026-12-10T20:44:22+00:00
 5fe7661da1a0,2026-12-10T04:26:27+00:00,7479304,Will Juventus FC win on 2026-12-10?,Sports,Soccer,6,dog_15_30,1,No,0.225,0.23,8.6957,2.0,0.01771,1796924700,open,,,
 5f0b98a62670,2026-12-10T04:26:27+00:00,7363725,Southern Miss Golden Eagles vs. McNeese State Cowboys,Sports,NCAA Basketball,24,fav_85_95,1,McNeese State Cowboys,0.87,0.88,5.05,4.44,0.02346,1796949000,open,,,
 20573d899059,2026-12-10T04:26:27+00:00,7698915,Will the highest temperature in Houston be between 66-67°F on December 11?,Weather,Highest temperature,24,fav_70_85,1,No,0.72,0.74,5.05,3.74,0.00719,1796990400,open,,,
 464edfbcda28,2026-12-10T04:26:27+00:00,7591177,Will NVIDIA (NVDA) finish week of December 7 above $145?,Economy,Multi Strikes,24,fav_85_95,1,No,0.855,0.87,5.05,4.39,0.02485,1797022800,open,,,
-0af47d500b36,2026-12-10T04:26:27+00:00,6971953,Will November 2026 Core CPI MoM be 0.1% or lower?,Economy,Economy,6,fav_70_85,1,No,0.8,0.82,5.05,4.14,0.00611,1796909400,open,,,
+0af47d500b36,2026-12-10T04:26:27+00:00,6971953,Will November 2026 Core CPI MoM be 0.1% or lower?,Economy,Economy,6,fav_70_85,1,No,0.8,0.82,5.05,4.14,0.00611,1796909400,won,1,0.90389,2026-12-10T20:44:22+00:00
 6095ab72b4c7,2026-12-10T04:26:27+00:00,7483036,"UFC 335: Junior Tafa vs. Quentin Pasley (Light Heavyweight, Prelims)",Sports,UFC,72,coin_flip,1,Quentin Pasley,0.735,0.74,5.05,3.74,0.03595,1797112800,open,,,
-3ed9506888db,2026-12-10T04:26:27+00:00,7004034,Will annual inflation be 3.8% in November?,Economy,Economy,6,momentum_24h,0,Yes,0.215,0.23,8.6957,2.0,0.00354,1796909400,open,,,
-832863dd9477,2026-12-10T04:26:27+00:00,7653242,Counter-Strike: Leo Team vs Donstu Esports (BO3) - European Pro League Group B,Esports,counter strike 2,6,fav_55_70,0,Leo Team,0.695,0.7,5.05,3.54,0.03712,1796893200,open,,,
+3ed9506888db,2026-12-10T04:26:27+00:00,7004034,Will annual inflation be 3.8% in November?,Economy,Economy,6,momentum_24h,0,Yes,0.215,0.23,8.6957,2.0,0.00354,1796909400,lost,0,-2.00354,2026-12-10T20:44:22+00:00
+832863dd9477,2026-12-10T04:26:27+00:00,7653242,Counter-Strike: Leo Team vs Donstu Esports (BO3) - European Pro League Group B,Esports,counter strike 2,6,fav_55_70,0,Leo Team,0.695,0.7,5.05,3.54,0.03712,1796893200,lost,0,-3.57712,2026-12-10T20:44:23+00:00
 9911ffb034c7,2026-12-10T04:26:27+00:00,7697321,Will the highest temperature in Wellington be 19°C on December 11?,Weather,Highest temperature,24,buy_yes,0,Yes,0.205,0.22,9.0909,2.0,0.00343,1796990400,open,,,
 4abb7fef49c2,2026-12-10T04:26:27+00:00,7571969,FK Livyi Bereh vs. FK Dynamo Kyiv: Both Teams to Score,Sports,Soccer,72,momentum_24h,0,Yes,0.485,0.5,5.05,2.52,0.03156,1797073200,open,,,
 c0c4a2e4249b,2026-12-10T04:26:27+00:00,7675657,Will the highest temperature in Mexico City be 23°C on December 10?,Weather,Highest temperature,6,longshot_02_15,0,Yes,0.065,0.0729,17.0,1.24,0.00084,1796904000,open,,,
@@ -32,69 +32,69 @@ c37ccf291141,2026-12-10T04:26:27+00:00,7696602,"Bitcoin Up or Down - December 9,
 85487e44c405,2026-12-10T04:26:27+00:00,7673770,Will the highest temperature in Tel Aviv be 18°C on December 10?,Weather,Highest temperature,6,momentum_24h,1,No,0.865,0.89,5.05,4.49,0.0044,1796904000,open,,,
 6ddb00295635,2026-12-10T04:26:27+00:00,7697208,Will the highest temperature in Warsaw be 5°C on December 11?,Weather,Highest temperature,24,buy_no,1,No,0.54,0.55,5.05,2.78,0.00687,1796990400,open,,,
 79cab40382a5,2026-12-10T04:26:27+00:00,7415553,Knicks vs. Hornets,Sports,NBA,24,reversal_24h,0,Knicks,0.625,0.63,5.05,3.18,0.03708,1796947200,open,,,
-dbfc5c8e45c3,2026-12-10T04:26:27+00:00,6971955,Will November 2026 Core CPI MoM be 0.3%?,Economy,Economy,6,buy_no,1,No,0.665,0.68,5.05,3.43,0.00747,1796909400,open,,,
+dbfc5c8e45c3,2026-12-10T04:26:27+00:00,6971955,Will November 2026 Core CPI MoM be 0.3%?,Economy,Economy,6,buy_no,1,No,0.665,0.68,5.05,3.43,0.00747,1796909400,won,1,1.61253,2026-12-10T20:44:23+00:00
 f90aeeba3cd4,2026-12-10T04:26:27+00:00,7433125,"Will Obama say ""Affordability"" during his Democracy Forum keynote?",Politics,Mentions,72,dog_30_45,0,Yes,0.3,0.31,6.4516,2.0,0.00428,1797051540,open,,,
 5d347b6c5b45,2026-12-10T04:26:27+00:00,7494367,"Will Donald Trump post 80-99 Truth Social posts from December 4 to December 11, 2026?",Politics,Politics,24,buy_no,1,No,0.928,0.945,5.05,4.77,0.00248,1797008400,open,,,
 f68179103f7e,2026-12-10T04:26:27+00:00,7479323,Will NEC win on 2026-12-10?,Sports,Soccer,6,dog_30_45,1,No,0.325,0.33,6.0606,2.0,0.02211,1796924700,open,,,
-fbcf08b2b227,2026-12-10T04:26:27+00:00,7561370,"Will the price of Ethereum be between $1,400 and $1,500 on December 10?",Crypto,Other,6,dog_30_45,1,No,0.365,0.38,5.2632,2.0,0.00471,1796922000,open,,,
-725e6199b3be,2026-12-10T04:26:27+00:00,6971966,Will November 2026 Core CPI YoY be 2.9%?,Economy,Economy,6,coin_flip,0,Yes,0.44,0.46,5.05,2.32,0.00577,1796909400,open,,,
-e3483a9c9cf5,2026-12-10T04:26:27+00:00,7561370,"Will the price of Ethereum be between $1,400 and $1,500 on December 10?",Crypto,Other,6,fav_55_70,0,Yes,0.635,0.65,5.05,3.28,0.00747,1796922000,open,,,
+fbcf08b2b227,2026-12-10T04:26:27+00:00,7561370,"Will the price of Ethereum be between $1,400 and $1,500 on December 10?",Crypto,Other,6,dog_30_45,1,No,0.365,0.38,5.2632,2.0,0.00471,1796922000,lost,0,-2.00471,2026-12-10T20:44:23+00:00
+725e6199b3be,2026-12-10T04:26:27+00:00,6971966,Will November 2026 Core CPI YoY be 2.9%?,Economy,Economy,6,coin_flip,0,Yes,0.44,0.46,5.05,2.32,0.00577,1796909400,won,1,2.72423,2026-12-10T20:44:23+00:00
+e3483a9c9cf5,2026-12-10T04:26:27+00:00,7561370,"Will the price of Ethereum be between $1,400 and $1,500 on December 10?",Crypto,Other,6,fav_55_70,0,Yes,0.635,0.65,5.05,3.28,0.00747,1796922000,won,1,1.76253,2026-12-10T20:44:23+00:00
 24d46da47609,2026-12-10T04:26:27+00:00,7494401,"Will Elon Musk post 320-339 tweets from December 4 to December 11, 2026?",Politics,Politics,24,reversal_24h,1,No,0.8915,0.89,5.05,4.49,0.0044,1797008400,open,,,
 a1751fadba1f,2026-12-10T04:26:27+00:00,7494401,"Will Elon Musk post 320-339 tweets from December 4 to December 11, 2026?",Politics,Politics,24,fav_85_95,1,No,0.8915,0.891,5.05,4.5,0.00437,1797008400,open,,,
 7ecca51ebec8,2026-12-10T04:26:27+00:00,4425436,Will Jaafar Jackson rank in Google’s Top 5 Most Searched Actors of 2026?,Tech,Tech,1,fav_95_99,1,No,0.9555,0.98,5.05,4.95,0.00097,1796878740,open,,,
 02e6943fc314,2026-12-10T04:26:27+00:00,7699011,Will the highest temperature in New York City be between 48-49°F on December 11?,Weather,Highest temperature,24,dog_15_30,0,Yes,0.185,0.2049,9.7619,2.0,0.00326,1796990400,open,,,
 5971aaaf9c0a,2026-12-10T04:26:27+00:00,7515205,Will Sugiono be the next Vice President of Indonesia?,Politics,Elections,72,coin_flip,0,Yes,0.925,0.94,5.05,4.75,0.00268,1797051540,open,,,
-c903152bbebd,2026-12-10T04:26:27+00:00,7678950,Valorant: Leviatán Esports vs Trace Esports (BO5) - VALORANT Radiant International Invitational Playoffs,Esports,Valorant,6,fav_95_99,0,Leviatán Esports,0.9535,0.96,5.05,4.85,0.00931,1796893200,open,,,
+c903152bbebd,2026-12-10T04:26:27+00:00,7678950,Valorant: Leviatán Esports vs Trace Esports (BO5) - VALORANT Radiant International Invitational Playoffs,Esports,Valorant,6,fav_95_99,0,Leviatán Esports,0.9535,0.96,5.05,4.85,0.00931,1796893200,won,1,0.19069,2026-12-10T20:44:23+00:00
 a74e7f4c1aac,2026-12-10T04:26:27+00:00,7483925,Exact Score: SK Iberia 1999 0 - 4 FK Crvena zvezda?,Sports,Soccer,6,fav_95_99,1,No,0.9715,0.989,5.05,4.99,0.00272,1796924700,open,,,
-568f3604810a,2026-12-10T04:26:27+00:00,7681694,Bitcoin Up or Down on December 10?,Crypto,UpDown,6,dog_15_30,0,Up,0.16,0.17,11.7647,2.0,0.00282,1796922000,open,,,
+568f3604810a,2026-12-10T04:26:27+00:00,7681694,Bitcoin Up or Down on December 10?,Crypto,UpDown,6,dog_15_30,0,Up,0.16,0.17,11.7647,2.0,0.00282,1796922000,lost,0,-2.00282,2026-12-10T20:44:23+00:00
 6dcafa155acb,2026-12-10T04:26:27+00:00,7580399,"Will the price of Ethereum be above $1,400 on December 11?",Crypto,Strikes,24,buy_yes,0,Yes,0.86,0.87,5.05,4.39,0.00497,1797008400,open,,,
-75e13e0ebef5,2026-12-10T04:26:27+00:00,7561375,"Will the price of Bitcoin be above $52,000 on December 10?",Crypto,Strikes,6,fav_85_95,1,No,0.94,0.95,5.05,4.8,0.00228,1796922000,open,,,
-448292960182,2026-12-10T04:26:27+00:00,7673777,Will the highest temperature in Tokyo be 10°C on December 10?,Weather,Highest temperature,6,fav_95_99,0,Yes,0.966,0.988,5.05,4.99,0.00059,1796904000,open,,,
+75e13e0ebef5,2026-12-10T04:26:27+00:00,7561375,"Will the price of Bitcoin be above $52,000 on December 10?",Crypto,Strikes,6,fav_85_95,1,No,0.94,0.95,5.05,4.8,0.00228,1796922000,won,1,0.24772,2026-12-10T20:44:23+00:00
+448292960182,2026-12-10T04:26:27+00:00,7673777,Will the highest temperature in Tokyo be 10°C on December 10?,Weather,Highest temperature,6,fav_95_99,0,Yes,0.966,0.988,5.05,4.99,0.00059,1796904000,won,1,0.05941,2026-12-10T20:44:24+00:00
 f02bf989e6c2,2026-12-10T04:26:27+00:00,4425436,Will Jaafar Jackson rank in Google’s Top 5 Most Searched Actors of 2026?,Tech,Tech,1,longshot_02_15,0,Yes,0.0445,0.0683,29.2993,2.0,0.00127,1796878740,open,,,
 c09d24fe369a,2026-12-10T04:26:27+00:00,7697322,Will the highest temperature in Wellington be 20°C on December 11?,Weather,Highest temperature,24,coin_flip,1,No,0.355,0.37,5.4054,2.0,0.00466,1796990400,open,,,
 367a84c84142,2026-12-10T04:26:27+00:00,7433125,"Will Obama say ""Affordability"" during his Democracy Forum keynote?",Politics,Mentions,72,fav_70_85,1,No,0.7,0.71,5.05,3.59,0.00738,1797051540,open,,,
-5cb432bc17b3,2026-12-10T04:26:27+00:00,6971966,Will November 2026 Core CPI YoY be 2.9%?,Economy,Economy,6,dog_30_45,0,Yes,0.44,0.46,5.05,2.32,0.00577,1796909400,open,,,
+5cb432bc17b3,2026-12-10T04:26:27+00:00,6971966,Will November 2026 Core CPI YoY be 2.9%?,Economy,Economy,6,dog_30_45,0,Yes,0.44,0.46,5.05,2.32,0.00577,1796909400,won,1,2.72423,2026-12-10T20:44:24+00:00
 d48d242cfbf9,2026-12-10T04:26:27+00:00,7515206,Will Andi Amran Sulaiman be the next Vice President of Indonesia?,Politics,Elections,72,buy_yes,0,Yes,0.075,0.0874,22.8944,2.0,0.0016,1797051540,open,,,
 60976ff12009,2026-12-10T04:26:27+00:00,7580406,"Will the price of Ethereum be above $1,600 on December 11?",Crypto,Strikes,24,buy_no,1,No,0.9175,0.922,5.05,4.66,0.00335,1797008400,open,,,
 79c116e6328d,2026-12-10T04:26:27+00:00,7660367,"Will Elon Musk post <40 tweets from December 10 to December 12, 2026?",Politics,Politics,72,fav_95_99,1,No,0.9675,0.97,5.05,4.9,0.00143,1797094800,open,,,
 67518bd379a8,2026-12-10T04:26:27+00:00,7479296,Will Olympique de Marseille win on 2026-12-10?,Sports,Soccer,6,buy_yes,0,Yes,0.405,0.41,5.05,2.07,0.02504,1796924700,open,,,
 98d986efadad,2026-12-10T04:26:27+00:00,7433125,"Will Obama say ""Affordability"" during his Democracy Forum keynote?",Politics,Mentions,72,momentum_24h,1,No,0.7,0.71,5.05,3.59,0.00738,1797051540,open,,,
 87ef21d751a0,2026-12-10T04:26:27+00:00,7697506,Will the highest temperature in Beijing be 0°C on December 11?,Weather,Highest temperature,24,fav_55_70,1,No,0.605,0.6201,5.0492,3.13,0.00738,1796990400,open,,,
-1d848b768243,2026-12-10T04:26:27+00:00,7004034,Will annual inflation be 3.8% in November?,Economy,Economy,6,dog_15_30,0,Yes,0.215,0.23,8.6957,2.0,0.00354,1796909400,open,,,
+1d848b768243,2026-12-10T04:26:27+00:00,7004034,Will annual inflation be 3.8% in November?,Economy,Economy,6,dog_15_30,0,Yes,0.215,0.23,8.6957,2.0,0.00354,1796909400,lost,0,-2.00354,2026-12-10T20:44:24+00:00
 275cba16d733,2026-12-10T04:26:27+00:00,7001288,Will November 2026 CPI MoM be 0.1%?,Economy,Economy,24,fav_95_99,1,No,0.972,0.979,5.05,4.94,0.00102,1796965140,open,,,
 f3942b94b188,2026-12-10T04:26:27+00:00,7660369,"Will Elon Musk post 65-89 tweets from December 10 to December 12, 2026?",Politics,Politics,72,fav_55_70,1,No,0.665,0.68,5.05,3.43,0.00747,1797094800,open,,,
 333fe05a0b98,2026-12-10T04:26:27+00:00,7580399,"Will the price of Ethereum be above $1,400 on December 11?",Crypto,Strikes,24,reversal_24h,1,No,0.14,0.1524,13.125,2.0,0.00258,1797008400,open,,,
-01c1c9256d7a,2026-12-10T04:26:27+00:00,6971955,Will November 2026 Core CPI MoM be 0.3%?,Economy,Economy,6,buy_yes,0,Yes,0.335,0.35,5.7143,2.0,0.00455,1796909400,open,,,
+01c1c9256d7a,2026-12-10T04:26:27+00:00,6971955,Will November 2026 Core CPI MoM be 0.3%?,Economy,Economy,6,buy_yes,0,Yes,0.335,0.35,5.7143,2.0,0.00455,1796909400,lost,0,-2.00455,2026-12-10T20:44:24+00:00
 72af33c134fb,2026-12-10T04:26:27+00:00,7484047,Exact Score: SC Freiburg 0 - 2 Panathinaikós AO?,Sports,Soccer,6,longshot_02_15,0,Yes,0.028,0.03,66.6667,2.0,0.00291,1796924700,open,,,
 8087530042c8,2026-12-10T04:26:27+00:00,7611430,"Will the price of Bitcoin be between $44,000 and $46,000 on December 12?",Crypto,Other,72,momentum_24h,1,No,0.88,0.89,5.05,4.49,0.0044,1797094800,open,,,
 5cf943973272,2026-12-10T04:26:27+00:00,7675372,Counter-Strike: THE ONE vs Vitality (BO3) - PGL Major Singapore Playoffs,Esports,counter strike 2,24,dog_15_30,0,THE ONE,0.155,0.16,12.5,2.0,0.01344,1796979600,open,,,
 d7310a97eac7,2026-12-10T04:26:27+00:00,7673667,Will the highest temperature in London be 13°C on December 10?,Weather,Highest temperature,6,reversal_24h,1,No,0.3,0.32,6.25,2.0,0.00435,1796904000,open,,,
 16db96da79ad,2026-12-10T04:26:27+00:00,7711382,Valorant: Team Envy vs Fnatic (BO3) - Red Bull Home Ground Group Brimstone,Esports,Valorant,24,coin_flip,1,Fnatic,0.625,0.63,5.05,3.18,0.03708,1796936400,open,,,
-c432ee4bca0d,2026-12-10T04:26:27+00:00,6971965,Will November 2026 Core CPI YoY be 2.8%?,Economy,Economy,6,fav_55_70,1,No,0.685,0.7,5.05,3.54,0.00742,1796909400,open,,,
+c432ee4bca0d,2026-12-10T04:26:27+00:00,6971965,Will November 2026 Core CPI YoY be 2.8%?,Economy,Economy,6,fav_55_70,1,No,0.685,0.7,5.05,3.54,0.00742,1796909400,won,1,1.50258,2026-12-10T20:44:24+00:00
 c8b5321d3488,2026-12-10T04:26:27+00:00,7001288,Will November 2026 CPI MoM be 0.1%?,Economy,Economy,24,longshot_02_15,0,Yes,0.028,0.035,57.1429,2.0,0.00068,1796965140,open,,,
 36c44c14f8f4,2026-12-10T04:26:27+00:00,7479323,Will NEC win on 2026-12-10?,Sports,Soccer,6,buy_no,1,No,0.325,0.33,6.0606,2.0,0.02211,1796924700,open,,,
 900b5a6ac42e,2026-12-10T04:26:27+00:00,7692922,Call of Duty: Houston Empire vs M80 Boston (BO5) - Call of Duty League Kickoff Classic Playoffs,Esports,Esports,24,dog_30_45,0,Houston Empire,0.415,0.42,5.05,2.12,0.02583,1797026400,open,,,
 9173ed7dff8f,2026-12-10T04:26:27+00:00,7494367,"Will Donald Trump post 80-99 Truth Social posts from December 4 to December 11, 2026?",Politics,Politics,24,longshot_02_15,0,Yes,0.072,0.086,23.2558,2.0,0.00157,1797008400,open,,,
 984623869472,2026-12-10T04:26:27+00:00,7675657,Will the highest temperature in Mexico City be 23°C on December 10?,Weather,Highest temperature,6,fav_85_95,1,No,0.935,0.94,5.05,4.75,0.00268,1796904000,open,,,
-6238fd6caccd,2026-12-10T04:26:27+00:00,7705637,Dota 2: Team Yandex vs 1win (BO3) - DreamLeague Playoffs,Esports,Dota 2,6,fav_70_85,0,Team Yandex,0.785,0.79,5.05,3.99,0.03309,1796913000,open,,,
+6238fd6caccd,2026-12-10T04:26:27+00:00,7705637,Dota 2: Team Yandex vs 1win (BO3) - DreamLeague Playoffs,Esports,Dota 2,6,fav_70_85,0,Team Yandex,0.785,0.79,5.05,3.99,0.03309,1796913000,won,1,1.02691,2026-12-10T20:44:24+00:00
 a58ee74e15b4,2026-12-10T04:26:27+00:00,7580399,"Will the price of Ethereum be above $1,400 on December 11?",Crypto,Strikes,24,longshot_02_15,1,No,0.14,0.15,13.3333,2.0,0.00255,1797008400,open,,,
-449a8d287986,2026-12-10T04:26:27+00:00,7673746,Will the highest temperature in Lucknow be 26°C on December 10?,Weather,Highest temperature,6,dog_30_45,0,Yes,0.395,0.41,5.05,2.07,0.00501,1796904000,open,,,
+449a8d287986,2026-12-10T04:26:27+00:00,7673746,Will the highest temperature in Lucknow be 26°C on December 10?,Weather,Highest temperature,6,dog_30_45,0,Yes,0.395,0.41,5.05,2.07,0.00501,1796904000,won,1,2.97499,2026-12-10T20:44:24+00:00
 557ffe96fdbd,2026-12-10T04:26:27+00:00,7647461,Islanders vs. Hurricanes,Sports,NHL,24,fav_70_85,1,Hurricanes,0.775,0.78,5.05,3.94,0.0338,1797033600,open,,,
 e90266fff402,2026-12-10T04:26:27+00:00,7647476,Kings vs. Sharks,Sports,NHL,24,fav_55_70,0,Kings,0.56,0.57,5.05,2.88,0.03528,1797044400,open,,,
-a26afac5d33d,2026-12-10T04:26:27+00:00,7561354,"Will the price of Ethereum be above $1,600 on December 10?",Crypto,Strikes,6,fav_95_99,1,No,0.9565,0.9597,5.0356,4.83,0.00187,1796922000,open,,,
+a26afac5d33d,2026-12-10T04:26:27+00:00,7561354,"Will the price of Ethereum be above $1,600 on December 10?",Crypto,Strikes,6,fav_95_99,1,No,0.9565,0.9597,5.0356,4.83,0.00187,1796922000,won,1,0.20373,2026-12-10T20:44:24+00:00
 7e023ad55995,2026-12-10T04:26:27+00:00,7672704,"UFC 335: Angela Hill vs. Shanelle Dyer (Women's Strawweight, Early Prelims)",Sports,UFC,72,dog_15_30,0,Angela Hill,0.285,0.3,6.6667,2.0,0.021,1797112800,open,,,
 2759eac5414e,2026-12-10T04:26:27+00:00,7614635,"UFC 335: Chris Ewert vs. Damian Pinas (Middleweight, Main Card)",Sports,UFC,72,fav_85_95,1,Damian Pinas,0.905,0.92,5.05,4.65,0.0171,1797112800,open,,,
 2d08358611b1,2026-12-10T04:26:27+00:00,7699011,Will the highest temperature in New York City be between 48-49°F on December 11?,Weather,Highest temperature,24,fav_70_85,1,No,0.815,0.82,5.05,4.14,0.00611,1796990400,open,,,
-c4dbf7e99a9d,2026-12-10T04:26:27+00:00,7004032,Will annual inflation be 3.6% in November?,Economy,Economy,6,fav_70_85,1,No,0.73,0.74,5.05,3.74,0.00719,1796909400,open,,,
+c4dbf7e99a9d,2026-12-10T04:26:27+00:00,7004032,Will annual inflation be 3.6% in November?,Economy,Economy,6,fav_70_85,1,No,0.73,0.74,5.05,3.74,0.00719,1796909400,won,1,1.30281,2026-12-10T20:44:24+00:00
 602fa148193b,2026-12-10T04:26:27+00:00,7571969,FK Livyi Bereh vs. FK Dynamo Kyiv: Both Teams to Score,Sports,Soccer,72,coin_flip,1,No,0.515,0.53,5.05,2.68,0.03334,1797073200,open,,,
-6bb083b7d282,2026-12-10T04:26:27+00:00,7699507,Map Handicap: LEV (-2.5) vs Trace Esports (+2.5),Esports,Valorant,6,fav_55_70,0,Leviatán Esports,0.595,0.6,5.05,3.03,0.03636,1796893200,open,,,
+6bb083b7d282,2026-12-10T04:26:27+00:00,7699507,Map Handicap: LEV (-2.5) vs Trace Esports (+2.5),Esports,Valorant,6,fav_55_70,0,Leviatán Esports,0.595,0.6,5.05,3.03,0.03636,1796893200,won,1,1.98364,2026-12-10T20:44:24+00:00
 71c3880b81d8,2026-12-10T04:26:27+00:00,7673758,Will the highest temperature in Munich be 8°C on December 10?,Weather,Highest temperature,6,buy_yes,0,Yes,0.255,0.27,7.4074,2.0,0.00394,1796904000,open,,,
 bc3f60c9abd5,2026-12-10T04:26:27+00:00,7627137,Trail Blazers vs. Mavericks,Sports,NBA,24,momentum_24h,1,Mavericks,0.515,0.52,5.05,2.63,0.03277,1796950800,open,,,
 d3042d46c750,2026-12-10T04:26:27+00:00,7674727,Will the highest temperature in Miami be between 88-89°F on December 10?,Weather,Highest temperature,6,longshot_02_15,0,Yes,0.103,0.11,18.1818,2.0,0.00196,1796904000,open,,,
 4df1bce53785,2026-12-10T04:26:27+00:00,7580406,"Will the price of Ethereum be above $1,600 on December 11?",Crypto,Strikes,24,coin_flip,0,Yes,0.0825,0.086,23.2558,2.0,0.00157,1797008400,open,,,
 7139e4cee232,2026-12-10T04:26:27+00:00,7673770,Will the highest temperature in Tel Aviv be 18°C on December 10?,Weather,Highest temperature,6,buy_no,1,No,0.865,0.89,5.05,4.49,0.0044,1796904000,open,,,
 389ed3e15ede,2026-12-10T04:26:27+00:00,7415561,Jazz vs. Lakers,Sports,NBA,24,reversal_24h,1,Lakers,0.685,0.69,5.05,3.48,0.03727,1796958000,open,,,
-a2a051285611,2026-12-10T04:26:27+00:00,7004032,Will annual inflation be 3.6% in November?,Economy,Economy,6,buy_no,1,No,0.73,0.74,5.05,3.74,0.00719,1796909400,open,,,
+a2a051285611,2026-12-10T04:26:27+00:00,7004032,Will annual inflation be 3.6% in November?,Economy,Economy,6,buy_no,1,No,0.73,0.74,5.05,3.74,0.00719,1796909400,won,1,1.30281,2026-12-10T20:44:25+00:00
 0daefc4392b8,2026-12-10T04:26:27+00:00,7660369,"Will Elon Musk post 65-89 tweets from December 10 to December 12, 2026?",Politics,Politics,72,dog_30_45,0,Yes,0.335,0.35,5.7143,2.0,0.00455,1797094800,open,,,
 f5fa840918ab,2026-12-10T04:26:27+00:00,7660369,"Will Elon Musk post 65-89 tweets from December 10 to December 12, 2026?",Politics,Politics,72,buy_no,1,No,0.665,0.68,5.05,3.43,0.00747,1797094800,open,,,
 fc5acac2aff6,2026-12-10T04:26:27+00:00,7482978,"UFC 335: Brandon Moreno vs. Charles Johnson (Flyweight, Main Card)",Sports,UFC,72,dog_30_45,1,Charles Johnson,0.315,0.32,6.25,2.0,0.02176,1797112800,open,,,
@@ -104,11 +104,11 @@ fc5acac2aff6,2026-12-10T04:26:27+00:00,7482978,"UFC 335: Brandon Moreno vs. Char
 a6d08f12ea77,2026-12-10T08:24:01+00:00,7515206,Will Andi Amran Sulaiman be the next Vice President of Indonesia?,Politics,Elections,24,R_politics_fav,1,No,0.865,0.88,5.05,4.44,0.00469,1797051540,open,,,
 e61c2f0a05a9,2026-12-10T08:24:01+00:00,7433125,"Will Obama say ""Affordability"" during his Democracy Forum keynote?",Politics,Mentions,24,R_politics_fav,1,No,0.7,0.71,5.05,3.59,0.00738,1797051540,open,,,
 b83dc2e37956,2026-12-10T08:24:01+00:00,7698745,Spread: Pacers (-24.5),Sports,NBA,24,R_sports_dog_us,0,Pacers,0.07,0.08,25.0282,2.0,0.00737,1796947200,open,,,
-d7728f4c11b5,2026-12-10T08:24:01+00:00,7004032,Will annual inflation be 3.6% in November?,Economy,Economy,6,R_economy_no,1,No,0.735,0.74,5.05,3.74,0.00719,1796909400,open,,,
-65c7bb2f8cf9,2026-12-10T08:24:01+00:00,7004034,Will annual inflation be 3.8% in November?,Economy,Economy,6,R_economy_no,1,No,0.785,0.79,5.0,3.95,0.00655,1796909400,open,,,
-fa230fbea09e,2026-12-10T08:24:01+00:00,6971966,Will November 2026 Core CPI YoY be 2.9%?,Economy,Economy,6,R_economy_no,1,No,0.55,0.57,5.05,2.88,0.00706,1796909400,open,,,
-f14801e1635f,2026-12-10T08:24:01+00:00,6971953,Will November 2026 Core CPI MoM be 0.1% or lower?,Economy,Economy,6,R_economy_no,1,No,0.795,0.81,5.05,4.09,0.0063,1796909400,open,,,
-c65ed82acb33,2026-12-10T08:24:01+00:00,6971965,Will November 2026 Core CPI YoY be 2.8%?,Economy,Economy,6,R_economy_no,1,No,0.71,0.72,5.05,3.64,0.00733,1796909400,open,,,
+d7728f4c11b5,2026-12-10T08:24:01+00:00,7004032,Will annual inflation be 3.6% in November?,Economy,Economy,6,R_economy_no,1,No,0.735,0.74,5.05,3.74,0.00719,1796909400,won,1,1.30281,2026-12-10T20:44:25+00:00
+65c7bb2f8cf9,2026-12-10T08:24:01+00:00,7004034,Will annual inflation be 3.8% in November?,Economy,Economy,6,R_economy_no,1,No,0.785,0.79,5.0,3.95,0.00655,1796909400,won,1,1.04345,2026-12-10T20:44:25+00:00
+fa230fbea09e,2026-12-10T08:24:01+00:00,6971966,Will November 2026 Core CPI YoY be 2.9%?,Economy,Economy,6,R_economy_no,1,No,0.55,0.57,5.05,2.88,0.00706,1796909400,lost,0,-2.88706,2026-12-10T20:44:25+00:00
+f14801e1635f,2026-12-10T08:24:01+00:00,6971953,Will November 2026 Core CPI MoM be 0.1% or lower?,Economy,Economy,6,R_economy_no,1,No,0.795,0.81,5.05,4.09,0.0063,1796909400,won,1,0.9537,2026-12-10T20:44:25+00:00
+c65ed82acb33,2026-12-10T08:24:01+00:00,6971965,Will November 2026 Core CPI YoY be 2.8%?,Economy,Economy,6,R_economy_no,1,No,0.71,0.72,5.05,3.64,0.00733,1796909400,won,1,1.40267,2026-12-10T20:44:25+00:00
 097318a3ea56,2026-12-10T08:24:01+00:00,7698741,Spread: Rockets (-27.5),Sports,NBA,24,R_sports_dog_us,0,Rockets,0.07,0.08,20.13,1.61,0.00593,1796959800,open,,,
 790f7b2db94a,2026-12-10T08:24:01+00:00,7001286,Will November 2026 CPI MoM be -0.1%?,Economy,Economy,24,R_economy_no,1,No,0.495,0.51,5.05,2.58,0.00644,1796965140,open,,,
 c8ee339b0fae,2026-12-10T08:24:01+00:00,7717099,"Will Bitcoin reach $51,000 on December 10?",Crypto,Other,24,R_crypto_no_far,1,No,0.805,0.81,5.05,4.09,0.0063,1796965200,open,,,
@@ -119,17 +119,17 @@ c8ee339b0fae,2026-12-10T08:24:01+00:00,7717099,"Will Bitcoin reach $51,000 on De
 1395a1f06f7e,2026-12-10T08:24:01+00:00,7591177,Will NVIDIA (NVDA) finish week of December 7 above $145?,Economy,Multi Strikes,24,R_economy_no,1,No,0.85,0.87,5.05,4.39,0.02485,1797022800,open,,,
 be89fce0c9bf,2026-12-10T08:24:01+00:00,7611430,"Will the price of Bitcoin be between $44,000 and $46,000 on December 12?",Crypto,Other,72,R_crypto_no_far,1,No,0.865,0.87,5.05,4.39,0.00497,1797094800,open,,,
 1c9c48868fe1,2026-12-10T08:24:01+00:00,7479304,Will Juventus FC win on 2026-12-10?,Sports,Soccer,6,buy_no,1,No,0.225,0.23,8.7055,2.0,0.01773,1796924700,open,,,
-4e1ef2ad4abe,2026-12-10T08:24:01+00:00,7653242,Counter-Strike: Leo Team vs Donstu Esports (BO3) - European Pro League Group B,Esports,counter strike 2,1,momentum_24h,0,Leo Team,0.715,0.72,5.05,3.64,0.03665,1796893200,open,,,
+4e1ef2ad4abe,2026-12-10T08:24:01+00:00,7653242,Counter-Strike: Leo Team vs Donstu Esports (BO3) - European Pro League Group B,Esports,counter strike 2,1,momentum_24h,0,Leo Team,0.715,0.72,5.05,3.64,0.03665,1796893200,lost,0,-3.67665,2026-12-10T20:44:25+00:00
 7640c7d6a54b,2026-12-10T08:24:01+00:00,7564766,"Will Trump's approval rating be at least 39.0 on December 11, 2026?",Politics,Politics,24,longshot_02_15,0,Yes,0.022,0.0284,70.55,2.0,0.00055,1797051540,open,,,
 534068c8dae7,2026-12-10T08:24:01+00:00,7701826,S&P 500 (SPX) Up or Down on December 10?,Economy,Up or Down,6,coin_flip,1,Down,0.715,0.74,5.05,3.74,0.03595,1796936400,open,,,
-9ae7235980be,2026-12-10T08:24:01+00:00,7681694,Bitcoin Up or Down on December 10?,Crypto,UpDown,6,fav_85_95,1,Down,0.92,0.93,5.05,4.7,0.00306,1796922000,open,,,
+9ae7235980be,2026-12-10T08:24:01+00:00,7681694,Bitcoin Up or Down on December 10?,Crypto,UpDown,6,fav_85_95,1,Down,0.92,0.93,5.05,4.7,0.00306,1796922000,won,1,0.34694,2026-12-10T20:44:25+00:00
 cea45120af8c,2026-12-10T08:24:01+00:00,7717098,"Will Bitcoin reach $52,000 on December 10?",Crypto,Other,24,buy_no,1,No,0.905,0.91,5.05,4.6,0.00376,1796965200,open,,,
 7c2d0f9ca272,2026-12-10T08:24:01+00:00,7591177,Will NVIDIA (NVDA) finish week of December 7 above $145?,Economy,Multi Strikes,24,momentum_24h,0,Yes,0.15,0.17,11.778,2.0,0.01413,1797022800,open,,,
 f398c68a0884,2026-12-10T08:24:01+00:00,7494367,"Will Donald Trump post 80-99 Truth Social posts from December 4 to December 11, 2026?",Politics,Politics,24,buy_yes,0,Yes,0.081,0.097,20.6419,2.0,0.00175,1797008400,open,,,
 53969f5aff71,2026-12-10T08:24:01+00:00,7698915,Will the highest temperature in Houston be between 66-67°F on December 11?,Weather,Highest temperature,24,coin_flip,1,No,0.69,0.71,5.05,3.59,0.00738,1796990400,open,,,
 20e2aeab02af,2026-12-10T08:24:01+00:00,7564766,"Will Trump's approval rating be at least 39.0 on December 11, 2026?",Politics,Politics,24,fav_95_99,1,No,0.978,0.982,5.05,4.96,0.00088,1797051540,open,,,
 e18493fc9314,2026-12-10T08:24:01+00:00,7710644,Air Force Falcons vs. Austin Peay Governors: O/U 165.5,Sports,NCAA Basketball,24,coin_flip,0,Over,0.54,0.55,5.05,2.78,0.03437,1796950800,open,,,
-5db8328c925a,2026-12-10T08:24:01+00:00,7699216,"Bitcoin Up or Down - December 10, 3:00AM-4:00AM ET",Crypto,UpDown 1H,1,reversal_24h,0,Up,0.195,0.19,10.5382,2.0,0.00308,1796893200,lost,0,-2.00308,2026-12-10T14:47:45+00:00
+5db8328c925a,2026-12-10T08:24:01+00:00,7699216,"Bitcoin Up or Down - December 10, 3:00AM-4:00AM ET",Crypto,UpDown 1H,1,reversal_24h,0,Up,0.195,0.19,10.5382,2.0,0.00308,1796893200,lost,0.0,-2.00308,2026-12-10T14:47:45+00:00
 dedc818f68ac,2026-12-10T08:24:01+00:00,7565595,Will Udinese Calcio vs. Frosinone Calcio end in a draw?,Sports,Soccer,24,dog_15_30,0,Yes,0.245,0.25,8.009,2.0,0.01877,1797018300,open,,,
 09c066f328e6,2026-12-10T08:24:01+00:00,7701826,S&P 500 (SPX) Up or Down on December 10?,Economy,Up or Down,6,fav_70_85,1,Down,0.715,0.74,5.05,3.74,0.03595,1796936400,open,,,
 e8a06171dbed,2026-12-10T08:24:01+00:00,7655836,Spread: El Ahly SC (-1.5),Sports,Soccer,6,momentum_24h,0,El Ahly SC,0.42,0.43,5.05,2.17,0.02661,1796925600,open,,,
@@ -145,33 +145,33 @@ af0f81203af4,2026-12-10T08:24:01+00:00,7433125,"Will Obama say ""Affordability""
 684e64c369db,2026-12-10T08:24:01+00:00,7673429,Will the highest temperature in Warsaw be 4°C on December 10?,Weather,Highest temperature,6,fav_55_70,0,Yes,0.57,0.58,5.05,2.93,0.00714,1796904000,open,,,
 64fae89aee57,2026-12-10T08:24:01+00:00,7698916,Will the highest temperature in Houston be between 68-69°F on December 11?,Weather,Highest temperature,24,momentum_24h,0,Yes,0.555,0.57,5.05,2.88,0.00706,1796990400,open,,,
 b4d22703dfeb,2026-12-10T08:24:01+00:00,7623142,Capitals vs. Kraken: O/U 5.5,Sports,NHL,24,fav_55_70,0,Over,0.65,0.66,5.05,3.33,0.0374,1796956200,open,,,
-54bde1b39b53,2026-12-10T08:24:01+00:00,7561351,"Will the price of Bitcoin be between $52,000 and $54,000 on December 10?",Crypto,Other,6,fav_95_99,1,No,0.9785,0.979,5.05,4.94,0.00102,1796922000,open,,,
+54bde1b39b53,2026-12-10T08:24:01+00:00,7561351,"Will the price of Bitcoin be between $52,000 and $54,000 on December 10?",Crypto,Other,6,fav_95_99,1,No,0.9785,0.979,5.05,4.94,0.00102,1796922000,won,1,0.10898,2026-12-10T20:44:25+00:00
 6125cfc6c368,2026-12-10T08:24:01+00:00,7515523,Will GPS win 80 or more seats in the 2026 Sarawak state election?,Politics,Elections,72,fav_70_85,1,No,0.74,0.79,5.05,3.99,0.00662,1797137940,open,,,
-92f969898735,2026-12-10T08:24:01+00:00,7561343,"Will the price of Bitcoin be less than $46,000 on December 10?",Crypto,Other,6,longshot_02_15,0,Yes,0.086,0.103,19.4394,2.0,0.00185,1796922000,open,,,
+92f969898735,2026-12-10T08:24:01+00:00,7561343,"Will the price of Bitcoin be less than $46,000 on December 10?",Crypto,Other,6,longshot_02_15,0,Yes,0.086,0.103,19.4394,2.0,0.00185,1796922000,lost,0,-2.00185,2026-12-10T20:44:25+00:00
 182dd0ed1ab3,2026-12-10T08:24:01+00:00,7697354,Will the highest temperature in Tel Aviv be 19°C on December 11?,Weather,Highest temperature,24,dog_30_45,0,Yes,0.415,0.43,5.05,2.17,0.00532,1796990400,open,,,
-373650cfb067,2026-12-10T08:24:01+00:00,7004032,Will annual inflation be 3.6% in November?,Economy,Economy,6,dog_15_30,0,Yes,0.265,0.27,7.4158,2.0,0.00395,1796909400,open,,,
-15c3b523a15b,2026-12-10T08:24:01+00:00,7654325,Counter-Strike: FUT Esports vs Natus Vincere (BO3) - PGL Major Singapore Playoffs,Esports,counter strike 2,6,coin_flip,1,Natus Vincere,0.505,0.51,5.05,2.58,0.03218,1796904000,open,,,
-b8e31a5756d3,2026-12-10T08:24:01+00:00,7705637,Dota 2: Team Yandex vs 1win (BO3) - DreamLeague Playoffs,Esports,Dota 2,6,dog_15_30,1,1win,0.215,0.22,9.1012,2.0,0.01718,1796913000,open,,,
-0af8cf22b1ee,2026-12-10T08:24:01+00:00,7681696,Ethereum Up or Down on December 10?,Crypto,UpDown,6,dog_15_30,0,Up,0.2,0.21,9.5346,2.0,0.00332,1796922000,open,,,
+373650cfb067,2026-12-10T08:24:01+00:00,7004032,Will annual inflation be 3.6% in November?,Economy,Economy,6,dog_15_30,0,Yes,0.265,0.27,7.4158,2.0,0.00395,1796909400,lost,0,-2.00395,2026-12-10T20:44:25+00:00
+15c3b523a15b,2026-12-10T08:24:01+00:00,7654325,Counter-Strike: FUT Esports vs Natus Vincere (BO3) - PGL Major Singapore Playoffs,Esports,counter strike 2,6,coin_flip,1,Natus Vincere,0.505,0.51,5.05,2.58,0.03218,1796904000,won,1,2.43782,2026-12-10T20:44:25+00:00
+b8e31a5756d3,2026-12-10T08:24:01+00:00,7705637,Dota 2: Team Yandex vs 1win (BO3) - DreamLeague Playoffs,Esports,Dota 2,6,dog_15_30,1,1win,0.215,0.22,9.1012,2.0,0.01718,1796913000,lost,0,-2.01718,2026-12-10T20:44:25+00:00
+0af8cf22b1ee,2026-12-10T08:24:01+00:00,7681696,Ethereum Up or Down on December 10?,Crypto,UpDown,6,dog_15_30,0,Up,0.2,0.21,9.5346,2.0,0.00332,1796922000,lost,0,-2.00332,2026-12-10T20:44:25+00:00
 78f1c78bce0c,2026-12-10T08:24:01+00:00,7580406,"Will the price of Ethereum be above $1,600 on December 11?",Crypto,Strikes,24,buy_yes,0,Yes,0.068,0.076,26.3455,2.0,0.00141,1797008400,open,,,
 10f29cb6fde1,2026-12-10T08:24:01+00:00,7697207,Will the highest temperature in Warsaw be 4°C on December 11?,Weather,Highest temperature,24,longshot_02_15,0,Yes,0.0345,0.045,44.4947,2.0,0.00086,1796990400,open,,,
 c1f1273e775e,2026-12-10T08:24:01+00:00,7697385,Will the highest temperature in Shanghai be 10°C on December 11?,Weather,Highest temperature,24,buy_no,1,No,0.555,0.58,5.05,2.93,0.00714,1796990400,open,,,
-55866880b923,2026-12-10T08:24:01+00:00,7004034,Will annual inflation be 3.8% in November?,Economy,Economy,6,buy_no,1,No,0.785,0.79,5.0,3.95,0.00655,1796909400,open,,,
-d59dce7e6efa,2026-12-10T08:24:01+00:00,7640618,Will El Ahly SC win on 2026-12-10?,Sports,Soccer,6,buy_yes,0,Yes,0.7,0.71,5.05,3.59,0.03691,1796925600,open,,,
+55866880b923,2026-12-10T08:24:01+00:00,7004034,Will annual inflation be 3.8% in November?,Economy,Economy,6,buy_no,1,No,0.785,0.79,5.0,3.95,0.00655,1796909400,won,1,1.04345,2026-12-10T20:44:25+00:00
+d59dce7e6efa,2026-12-10T08:24:01+00:00,7640618,Will El Ahly SC win on 2026-12-10?,Sports,Soccer,6,buy_yes,0,Yes,0.7,0.71,5.05,3.59,0.03691,1796925600,won,1,1.42309,2026-12-10T20:44:25+00:00
 77acd6d0d960,2026-12-10T08:24:01+00:00,7697207,Will the highest temperature in Warsaw be 4°C on December 11?,Weather,Highest temperature,24,fav_95_99,1,No,0.9655,0.976,5.05,4.93,0.00115,1796990400,open,,,
 420f9b45ca0d,2026-12-10T08:24:01+00:00,7660369,"Will Elon Musk post 65-89 tweets from December 10 to December 12, 2026?",Politics,Politics,72,coin_flip,0,Yes,0.335,0.34,5.889,2.0,0.00449,1797094800,open,,,
-b08c2e68bd69,2026-12-10T08:24:01+00:00,7653242,Counter-Strike: Leo Team vs Donstu Esports (BO3) - European Pro League Group B,Esports,counter strike 2,1,reversal_24h,1,Donstu Esports,0.285,0.29,6.9043,2.0,0.02061,1796893200,open,,,
+b08c2e68bd69,2026-12-10T08:24:01+00:00,7653242,Counter-Strike: Leo Team vs Donstu Esports (BO3) - European Pro League Group B,Esports,counter strike 2,1,reversal_24h,1,Donstu Esports,0.285,0.29,6.9043,2.0,0.02061,1796893200,won,1,4.88369,2026-12-10T20:44:25+00:00
 07591705f388,2026-12-10T08:24:01+00:00,7482571,Exact Score: AZ 0 - 0 SK Puntigamer Sturm Graz?,Sports,Soccer,6,fav_95_99,1,No,0.962,0.965,5.05,4.87,0.00823,1796924700,open,,,
 85eefbfd1383,2026-12-10T08:24:01+00:00,7674736,Will the highest temperature in Chicago be between 40-41°F on December 10?,Weather,Highest temperature,6,fav_70_85,1,No,0.81,0.83,5.05,4.19,0.00591,1796904000,open,,,
 8fd6b1204655,2026-12-10T08:24:01+00:00,7697386,Will the highest temperature in Shanghai be 11°C on December 11?,Weather,Highest temperature,24,buy_yes,0,Yes,0.45,0.47,5.05,2.37,0.00591,1796990400,open,,,
-89afe7ed8a3a,2026-12-10T08:24:01+00:00,7004032,Will annual inflation be 3.6% in November?,Economy,Economy,6,buy_yes,0,Yes,0.265,0.27,7.4158,2.0,0.00395,1796909400,open,,,
-e838bd8df4eb,2026-12-10T08:24:01+00:00,7561343,"Will the price of Bitcoin be less than $46,000 on December 10?",Crypto,Other,6,momentum_24h,1,No,0.914,0.932,5.05,4.71,0.00298,1796922000,open,,,
+89afe7ed8a3a,2026-12-10T08:24:01+00:00,7004032,Will annual inflation be 3.6% in November?,Economy,Economy,6,buy_yes,0,Yes,0.265,0.27,7.4158,2.0,0.00395,1796909400,lost,0,-2.00395,2026-12-10T20:44:25+00:00
+e838bd8df4eb,2026-12-10T08:24:01+00:00,7561343,"Will the price of Bitcoin be less than $46,000 on December 10?",Crypto,Other,6,momentum_24h,1,No,0.914,0.932,5.05,4.71,0.00298,1796922000,won,1,0.33702,2026-12-10T20:44:25+00:00
 be8b30c6da55,2026-12-10T08:24:01+00:00,7673429,Will the highest temperature in Warsaw be 4°C on December 10?,Weather,Highest temperature,6,reversal_24h,0,Yes,0.57,0.58,5.05,2.93,0.00714,1796904000,open,,,
 0cc2eb713fc8,2026-12-10T08:24:01+00:00,7712240,Dota 2: Spirit Academy vs Team Lynx (BO3) - EPL Masters Play-In Group A,Esports,Dota 2,6,dog_30_45,1,Team Lynx,0.425,0.43,5.05,2.17,0.02661,1796918400,open,,,
 49bdece1e9b9,2026-12-10T08:24:01+00:00,7654449,Will Al Fateh Saudi Club win on 2026-12-11?,Sports,Soccer,24,longshot_02_15,0,Yes,0.08,0.09,22.2473,2.0,0.0082,1796989200,open,,,
 0b741351af09,2026-12-10T08:24:01+00:00,7494367,"Will Donald Trump post 80-99 Truth Social posts from December 4 to December 11, 2026?",Politics,Politics,24,fav_85_95,1,No,0.919,0.934,5.05,4.72,0.00291,1797008400,open,,,
 864ef54a31f5,2026-12-10T08:24:01+00:00,7486617,K. Sint-Truidense VV vs. AFC Ajax: O/U 3.5,Sports,Soccer,6,dog_30_45,0,Over,0.385,0.39,5.134,2.0,0.02382,1796932800,open,,,
-94ca6cb60d5d,2026-12-10T08:24:01+00:00,7653242,Counter-Strike: Leo Team vs Donstu Esports (BO3) - European Pro League Group B,Esports,counter strike 2,1,fav_70_85,0,Leo Team,0.715,0.72,5.05,3.64,0.03665,1796893200,open,,,
+94ca6cb60d5d,2026-12-10T08:24:01+00:00,7653242,Counter-Strike: Leo Team vs Donstu Esports (BO3) - European Pro League Group B,Esports,counter strike 2,1,fav_70_85,0,Leo Team,0.715,0.72,5.05,3.64,0.03665,1796893200,lost,0,-3.67665,2026-12-10T20:44:26+00:00
 0bc3748aa2ce,2026-12-10T08:24:01+00:00,7717099,"Will Bitcoin reach $51,000 on December 10?",Crypto,Other,24,fav_70_85,1,No,0.805,0.81,5.05,4.09,0.0063,1796965200,open,,,
 7c0bfc03e778,2026-12-10T08:24:01+00:00,7672704,"UFC 335: Angela Hill vs. Shanelle Dyer (Women's Strawweight, Early Prelims)",Sports,UFC,72,fav_70_85,1,Shanelle Dyer,0.715,0.72,5.05,3.64,0.03665,1797112800,open,,,
 8fe40d036316,2026-12-10T08:24:01+00:00,7481291,Will Atalanta BC win on 2026-12-10?,Sports,Soccer,6,reversal_24h,1,No,0.335,0.34,5.889,2.0,0.02247,1796924700,open,,,
@@ -179,19 +179,19 @@ add9bee3f620,2026-12-10T08:24:01+00:00,7433125,"Will Obama say ""Affordability""
 2d3d117cef1f,2026-12-10T08:24:01+00:00,7581387,Will Málaga CF win on 2026-12-12?,Sports,Soccer,72,fav_85_95,1,No,0.945,0.95,5.05,4.8,0.01139,1797096600,open,,,
 79b445ecc4c2,2026-12-10T08:24:01+00:00,7581389,Will FC Barcelona win on 2026-12-12?,Sports,Soccer,72,buy_no,1,No,0.125,0.13,15.402,2.0,0.01132,1797096600,open,,,
 ad7a3f28056d,2026-12-10T08:24:01+00:00,7515206,Will Andi Amran Sulaiman be the next Vice President of Indonesia?,Politics,Elections,24,longshot_02_15,0,Yes,0.135,0.15,13.3484,2.0,0.00255,1797051540,open,,,
-e8493351fc34,2026-12-10T08:24:01+00:00,7004032,Will annual inflation be 3.6% in November?,Economy,Economy,6,coin_flip,0,Yes,0.265,0.27,7.4158,2.0,0.00395,1796909400,open,,,
-efe9a1dac857,2026-12-10T08:24:01+00:00,7561343,"Will the price of Bitcoin be less than $46,000 on December 10?",Crypto,Other,6,fav_85_95,1,No,0.914,0.932,5.05,4.71,0.00298,1796922000,open,,,
+e8493351fc34,2026-12-10T08:24:01+00:00,7004032,Will annual inflation be 3.6% in November?,Economy,Economy,6,coin_flip,0,Yes,0.265,0.27,7.4158,2.0,0.00395,1796909400,lost,0,-2.00395,2026-12-10T20:44:26+00:00
+efe9a1dac857,2026-12-10T08:24:01+00:00,7561343,"Will the price of Bitcoin be less than $46,000 on December 10?",Crypto,Other,6,fav_85_95,1,No,0.914,0.932,5.05,4.71,0.00298,1796922000,won,1,0.33702,2026-12-10T20:44:26+00:00
 4866588025bd,2026-12-10T08:24:01+00:00,7717119,"Will Ethereum dip to $1,350 on December 10?",Crypto,Other,24,buy_no,1,No,0.92,0.9301,5.0495,4.7,0.00305,1796965200,open,,,
 081134b30518,2026-12-10T08:24:01+00:00,7163445,Will the Republican Party candidate win the 2026 LA-06 House runoff by 8%-12%?,Politics,Elections,72,buy_yes,0,Yes,0.18,0.19,10.5382,2.0,0.01541,1797137940,open,,,
 9b19a81f699b,2026-12-10T08:24:01+00:00,7697427,Will the highest temperature in Madrid be 15°C on December 11?,Weather,Highest temperature,24,coin_flip,1,No,0.83,0.84,5.05,4.24,0.0057,1796990400,open,,,
 6e842970acea,2026-12-10T08:24:01+00:00,7415562,Timberwolves vs. Kings,Sports,NBA,24,coin_flip,0,Timberwolves,0.785,0.79,5.05,3.99,0.03309,1796958000,open,,,
-bdef7ee5ec37,2026-12-10T08:24:01+00:00,7561343,"Will the price of Bitcoin be less than $46,000 on December 10?",Crypto,Other,6,reversal_24h,0,Yes,0.086,0.103,19.4394,2.0,0.00185,1796922000,open,,,
+bdef7ee5ec37,2026-12-10T08:24:01+00:00,7561343,"Will the price of Bitcoin be less than $46,000 on December 10?",Crypto,Other,6,reversal_24h,0,Yes,0.086,0.103,19.4394,2.0,0.00185,1796922000,lost,0,-2.00185,2026-12-10T20:44:26+00:00
 e264680386d1,2026-12-10T08:24:01+00:00,3957742,Will Vancouver Whitecaps FC win the 2026 MLS Western Conference?,Sports,Soccer,72,dog_15_30,1,No,0.245,0.26,7.701,2.0,0.01926,1797119940,open,,,
 ea166b8252a1,2026-12-10T08:24:01+00:00,7591177,Will NVIDIA (NVDA) finish week of December 7 above $145?,Economy,Multi Strikes,24,fav_70_85,1,No,0.85,0.87,5.05,4.39,0.02485,1797022800,open,,,
-e576eb881b69,2026-12-10T08:24:01+00:00,7640618,Will El Ahly SC win on 2026-12-10?,Sports,Soccer,6,momentum_24h,0,Yes,0.7,0.71,5.05,3.59,0.03691,1796925600,open,,,
+e576eb881b69,2026-12-10T08:24:01+00:00,7640618,Will El Ahly SC win on 2026-12-10?,Sports,Soccer,6,momentum_24h,0,Yes,0.7,0.71,5.05,3.59,0.03691,1796925600,won,1,1.42309,2026-12-10T20:44:26+00:00
 9b75cc10aec7,2026-12-10T08:24:01+00:00,7674736,Will the highest temperature in Chicago be between 40-41°F on December 10?,Weather,Highest temperature,6,dog_15_30,0,Yes,0.19,0.21,9.5346,2.0,0.00332,1796904000,open,,,
 2f7c8565d17d,2026-12-10T08:24:01+00:00,7515523,Will GPS win 80 or more seats in the 2026 Sarawak state election?,Politics,Elections,72,dog_15_30,0,Yes,0.26,0.28,7.1509,2.0,0.00404,1797137940,open,,,
-7a42cc24329e,2026-12-10T08:24:01+00:00,7681696,Ethereum Up or Down on December 10?,Crypto,UpDown,6,coin_flip,0,Up,0.2,0.21,9.5346,2.0,0.00332,1796922000,open,,,
+7a42cc24329e,2026-12-10T08:24:01+00:00,7681696,Ethereum Up or Down on December 10?,Crypto,UpDown,6,coin_flip,0,Up,0.2,0.21,9.5346,2.0,0.00332,1796922000,lost,0,-2.00332,2026-12-10T20:44:26+00:00
 ece0833de4d9,2026-12-10T08:24:01+00:00,7673683,Will the highest temperature in Paris be 13°C on December 10?,Weather,Highest temperature,6,fav_85_95,1,No,0.91,0.93,5.05,4.7,0.00306,1796904000,open,,,
 24c6f659091a,2026-12-10T08:24:01+00:00,7494401,"Will Elon Musk post 320-339 tweets from December 4 to December 11, 2026?",Politics,Politics,24,buy_no,1,No,0.9395,0.953,5.05,4.81,0.00216,1797008400,open,,,
 bd010e96111e,2026-12-10T08:24:01+00:00,7711402,Valorant: Team Envy vs T1 (BO3) - Red Bull Home Ground Group Brimstone,Esports,Valorant,24,fav_55_70,1,T1,0.64,0.65,5.05,3.28,0.03734,1796958000,open,,,
