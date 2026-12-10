@@ -37,8 +37,11 @@ def sample_day(day: date, per_sub: int, min_vol: float) -> list[Market]:
     evs = api.events(True, lo.strftime("%Y-%m-%dT%H:%M:%SZ"), hi.strftime("%Y-%m-%dT%H:%M:%SZ"), cache=True)
     by_sub: dict[tuple, list[Market]] = defaultdict(list)
     for ev in evs:
+        # NB: volume here is FINAL volume (known only after the fact). Surprise outcomes attract
+        # late volume, so ranking/filtering hard on it is look-ahead bias that makes long shots
+        # look profitable. Keep only a low floor and pick markets within an event at random.
         ms = [m for m in parse_event(ev) if m.winner() is not None and m.volume >= min_vol]
-        ms.sort(key=lambda m: -m.volume)
+        ms.sort(key=lambda m: _h(m.id))
         for m in ms[:2]:  # at most 2 markets per event -> less correlated bets
             by_sub[(m.top, m.sub)].append(m)
     picked = []
@@ -103,7 +106,7 @@ def main():
     ap.add_argument("--days", type=int, default=30)
     ap.add_argument("--end", default=None, help="last day (YYYY-MM-DD), default yesterday-1")
     ap.add_argument("--per-sub", type=int, default=12, help="markets per sub-category per day")
-    ap.add_argument("--min-vol", type=float, default=2000)
+    ap.add_argument("--min-vol", type=float, default=300)
     ap.add_argument("--stake", type=float, default=1.0)
     ap.add_argument("--slip", type=float, default=0.01, help="price paid above mid (spread)")
     ap.add_argument("--workers", type=int, default=12)
@@ -143,7 +146,8 @@ def write_report(df: pd.DataFrame, a, days):
     md = [f"# Polymarket backtest\n",
           f"Days: {days[0]} → {days[-1]} · bets: {len(df)} · markets: {df['market_id'].nunique()} · "
           f"stake ${a.stake}/bet · slippage {a.slip:+.2f} · real taker fees · min volume ${a.min_vol:.0f}\n",
-          "ROI = total PnL / total staked. t_stat ≈ ROI / standard error; |t| < 2 is probably noise.\n",
+          "ROI = total PnL / total staked. t_stat ≈ ROI / standard error; |t| < 2 is probably noise. "
+          "Bets on the same day are correlated, so true uncertainty is larger than t_stat suggests.\n",
           "\n## 1. By top category (all strategies pooled)\n", fmt(summarize(df, ["top"])),
           "\n## 2. By strategy (all categories)\n", fmt(summarize(df, ["strategy"])),
           "\n## 3. By horizon (hours before event)\n", fmt(summarize(df, ["horizon_h"])),

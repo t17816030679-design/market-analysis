@@ -20,6 +20,7 @@ import pandas as pd
 
 from . import api
 from .backtest import HORIZONS
+from .charts import make_charts
 from .model import fee, parse_event
 from .report import fmt, summarize
 from .strategies import STRATEGIES
@@ -264,6 +265,11 @@ def main():
     if a.cmd != "report":
         save(df)
     report(df, acc)
+    try:
+        for f in make_charts(df, acc, ROOT):
+            print(f"chart {f}")
+    except Exception as e:  # charts are nice-to-have; never block trading
+        print(f"chart failed: {e}")
 
 
 if __name__ == "__main__":
