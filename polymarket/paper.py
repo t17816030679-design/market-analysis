@@ -23,12 +23,12 @@ from .backtest import HORIZONS
 from .charts import make_charts
 from .model import fee, parse_event
 from .report import fmt, summarize
+from .rules import CORE, WATCH
 from .strategies import STRATEGIES
 
 ROOT = Path(__file__).resolve().parent.parent / "data"
 POS = ROOT / "paper" / "positions.csv"
 ACCOUNT = ROOT / "paper" / "account.json"
-BT = ROOT / "backtest" / "trades.csv.gz"
 COLS = ["bet_id", "opened_at", "market_id", "question", "top", "sub", "horizon_h", "strategy",
         "side_idx", "side", "mid_price", "exec_price", "shares", "stake", "fee", "end_ts",
         "status", "won", "pnl", "settled_at"]
@@ -126,22 +126,12 @@ def settle(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def backtest_scores() -> dict:
-    """ROI by (strategy, top, horizon) from the backtest, shrunk toward 0 for small samples."""
-    if not BT.exists():
-        return {}
-    bt = pd.read_csv(BT)
-    s = summarize(bt, ["strategy", "top", "horizon_h"], min_n=20)
-    return {k: r["roi"] * r["n"] / (r["n"] + 200) for k, r in s.iterrows()}
-
-
-def predict(df: pd.DataFrame, max_bets: int, min_vol: float, explore: float, max_hours: int,
-            bet_pct: float, acc: dict):
+def predict(df: pd.DataFrame, max_bets: int, min_vol: float, core_share: float, watch_share: float,
+            max_hours: int, bet_pct: float, acc: dict):
     t0 = now()
     fmt_ = "%Y-%m-%dT%H:%M:%SZ"
     lo = datetime.fromtimestamp(t0, timezone.utc)
     evs = api.events(False, lo.strftime(fmt_), (lo + timedelta(hours=max_hours + 24)).strftime(fmt_))
-    scores = backtest_scores()
     done = set(zip(df["market_id"].astype(str), df["strategy"]))
     rng = random.Random(int(t0 // 86400))
     cands = []
@@ -157,6 +147,17 @@ def predict(df: pd.DataFrame, max_bets: int, min_vol: float, explore: float, max
             p = (m.best_ask + m.best_bid) / 2
             p_prev = p - m.day_change if m.day_change is not None else None
             h = min(HORIZONS, key=lambda x: abs(x - hrs))
+            rules = [(n, f, "core") for n, f in CORE.items()] + [(n, f, "watch") for n, f in WATCH.items()]
+            for name, rule, tier in rules:
+                if (m.id, name) in done:
+                    continue
+                side = rule(m, p, hrs)
+                if side is None:
+                    continue
+                px = m.best_ask if side == 0 else round(1 - m.best_bid, 4)
+                if 0.01 <= px <= 0.99:
+                    cands.append(dict(m=m, strategy=name, side=side, mid=p if side == 0 else 1 - p,
+                                      px=px, h=h, tier=tier, hrs=hrs))
             for name, strat in STRATEGIES.items():
                 if (m.id, name) in done:
                     continue
@@ -167,29 +168,38 @@ def predict(df: pd.DataFrame, max_bets: int, min_vol: float, explore: float, max
                 if not 0.01 <= px <= 0.99:
                     continue
                 cands.append(dict(m=m, strategy=name, side=side, mid=p if side == 0 else 1 - p,
-                                  px=px, h=h, score=scores.get((name, m.top, h), 0.0)))
-    # exploit: best backtest scores; explore: random spread across strategies x categories
-    n_exploit = int(max_bets * (1 - explore)) if scores else 0
-    good = sorted([c for c in cands if c["score"] > 0], key=lambda c: -c["score"])
-    picked, seen_m = [], set()
-    for c in good:
-        if len(picked) >= n_exploit:
-            break
-        if (c["m"].id, c["strategy"]) not in seen_m:
-            picked.append(c); seen_m.add((c["m"].id, c["strategy"]))
-    rest = [c for c in cands if (c["m"].id, c["strategy"]) not in seen_m]
-    # stratify exploration over (strategy, top) so every cell gets data
+                                  px=px, h=h, tier="explore", hrs=hrs))
+    # budget: core rules first, then watch-list rules, then spread-out exploration
+    picked = []
+    quota = {"core": int(max_bets * core_share), "watch": int(max_bets * watch_share)}
+    for tier in ("core", "watch"):
+        tc = [c for c in cands if c["tier"] == tier]
+        tc.sort(key=lambda c: (abs(c["hrs"] - 12), -c["m"].volume))  # prefer ~12h out, liquid
+        per_rule: dict = {}
+        names = sorted({c["strategy"] for c in tc})
+        cap = quota[tier] // max(len(names), 1) if tier == "watch" else quota[tier]
+        for c in tc:
+            if sum(1 for x in picked if x["tier"] == tier) >= quota[tier]:
+                break
+            if per_rule.get(c["strategy"], 0) >= cap:
+                continue
+            per_rule[c["strategy"]] = per_rule.get(c["strategy"], 0) + 1
+            picked.append(c)
+    rest = [c for c in cands if c["tier"] == "explore"]
+    # stratify exploration over (strategy, top) so every cell keeps getting data
     buckets: dict = {}
     for c in rest:
         buckets.setdefault((c["strategy"], c["m"].top), []).append(c)
-    for b in buckets.values():
-        rng.shuffle(b)
+    for b_ in buckets.values():
+        rng.shuffle(b_)
     keys = list(buckets)
     rng.shuffle(keys)
     while len(picked) < max_bets and any(buckets.values()):
         for k in keys:
             if buckets[k] and len(picked) < max_bets:
                 picked.append(buckets[k].pop())
+    from collections import Counter
+    print("picked by tier:", dict(Counter(c["tier"] for c in picked)))
 
     ts = datetime.now(timezone.utc).isoformat(timespec="seconds")
     bal = balances(df, acc)
@@ -251,7 +261,8 @@ def main():
     ap.add_argument("cmd", choices=["run", "settle", "predict", "report"])
     ap.add_argument("--max-bets", type=int, default=100)
     ap.add_argument("--min-vol", type=float, default=2000)
-    ap.add_argument("--explore", type=float, default=0.4, help="share of bets spread randomly to keep learning")
+    ap.add_argument("--core", type=float, default=0.5, help="share of daily bets for CORE rules")
+    ap.add_argument("--watch", type=float, default=0.25, help="share for WATCH rules; the rest explores")
     ap.add_argument("--max-hours", type=int, default=72)
     ap.add_argument("--bankroll", type=float, default=1_000, help="starting cash (first run only)")
     ap.add_argument("--bet-pct", type=float, default=0.002, help="stake per bet as share of equity")
@@ -261,7 +272,7 @@ def main():
     if a.cmd in ("run", "settle"):
         df = settle(df)
     if a.cmd in ("run", "predict"):
-        df = predict(df, a.max_bets, a.min_vol, a.explore, a.max_hours, a.bet_pct, acc)
+        df = predict(df, a.max_bets, a.min_vol, a.core, a.watch, a.max_hours, a.bet_pct, acc)
     if a.cmd != "report":
         save(df)
     report(df, acc)

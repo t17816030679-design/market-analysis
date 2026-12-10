@@ -21,7 +21,7 @@ python -m polymarket.backtest --days 45      # 回测 -> data/backtest/report.md
 python -m polymarket.paper run               # 每日运行（首次运行创建 $1,000 账户，--bankroll 可改） -> data/paper/report.md
 ```
 
-`paper run` 的选注逻辑：60% 的注投给回测里 ROI 为正的 (策略, 板块, 时间窗口) 组合（按样本量做收缩），40% 均匀随机分配到所有 策略×板块 继续探索，这样数据会每天积累、结论会不断更新。
+`paper run` 的选注逻辑（规则见 `polymarket/rules.py`，依据见 `data/backtest/analysis.md`）：50% 给核心规则（政治热门 55–95¢，截止前 3–48 小时），25% 给观察规则（美国联赛冷门、加密远期买 No、经济买 No），其余随机探索所有基础策略，持续积累数据。
 
 ## 定价假设（尽量贴近真实）
 - 模拟盘：按下单时真实订单簿逐档吃单（最多比最优卖价高 2¢，吃不满就少买），价差 > 5¢ 的市场不碰。
