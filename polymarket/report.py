@@ -21,6 +21,8 @@ def summarize(df: pd.DataFrame, by: list[str], min_n: int = 1) -> pd.DataFrame:
     r = df.assign(r=df["pnl"] / df["stake"]).groupby(by)["r"]
     out["roi_se"] = r.std(ddof=1) / np.sqrt(out["n"])
     out["t_stat"] = out["roi"] / out["roi_se"].replace(0, np.nan)
+    # all-won / all-lost groups have ~zero spread -> t is meaningless, not huge
+    out.loc[(out["win_rate"] <= 0) | (out["win_rate"] >= 1), "t_stat"] = np.nan
     out = out[out["n"] >= min_n].sort_values("roi", ascending=False)
     return out
 
