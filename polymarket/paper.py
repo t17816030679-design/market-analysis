@@ -29,6 +29,8 @@ from .strategies import STRATEGIES
 ROOT = Path(__file__).resolve().parent.parent / "data"
 POS = ROOT / "paper" / "positions.csv"
 ACCOUNT = ROOT / "paper" / "account.json"
+# losing in the 45-day backtest and again live (12-10..12-14): no more exploration money
+EXPLORE_EXCLUDE = {"momentum_24h", "buy_yes", "longshot_02_15", "dog_15_30", "reversal_24h", "coin_flip"}
 COLS = ["bet_id", "opened_at", "market_id", "question", "top", "sub", "horizon_h", "strategy",
         "side_idx", "side", "mid_price", "exec_price", "shares", "stake", "fee", "end_ts",
         "status", "won", "pnl", "settled_at"]
@@ -130,7 +132,7 @@ def settle(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def predict(df: pd.DataFrame, max_bets: int, min_vol: float, core_share: float, watch_share: float,
-            max_hours: int, bet_pct: float, acc: dict):
+            max_hours: int, bet_pct: float, acc: dict, max_explore: int = 20):
     t0 = now()
     fmt_ = "%Y-%m-%dT%H:%M:%SZ"
     lo = datetime.fromtimestamp(t0, timezone.utc)
@@ -188,7 +190,10 @@ def predict(df: pd.DataFrame, max_bets: int, min_vol: float, core_share: float, 
                 continue
             per_rule[c["strategy"]] = per_rule.get(c["strategy"], 0) + 1
             picked.append(c)
-    rest = [c for c in cands if c["tier"] == "explore"]
+    # exploration: capped, and never in strategies the backtest + live results already show losing
+    rest = [c for c in cands if c["tier"] == "explore" and c["strategy"] not in EXPLORE_EXCLUDE
+            and not (c["m"].top == "Sports" and c["mid"] < 0.5)]
+    explore_cap = len(picked) + max_explore
     # stratify exploration over (strategy, top) so every cell keeps getting data
     buckets: dict = {}
     for c in rest:
@@ -197,9 +202,9 @@ def predict(df: pd.DataFrame, max_bets: int, min_vol: float, core_share: float, 
         rng.shuffle(b_)
     keys = list(buckets)
     rng.shuffle(keys)
-    while len(picked) < max_bets and any(buckets.values()):
+    while len(picked) < min(max_bets, explore_cap) and any(buckets.values()):
         for k in keys:
-            if buckets[k] and len(picked) < max_bets:
+            if buckets[k] and len(picked) < min(max_bets, explore_cap):
                 picked.append(buckets[k].pop())
     from collections import Counter
     print("picked by tier:", dict(Counter(c["tier"] for c in picked)))
@@ -265,7 +270,8 @@ def main():
     ap.add_argument("--max-bets", type=int, default=100)
     ap.add_argument("--min-vol", type=float, default=2000)
     ap.add_argument("--core", type=float, default=0.5, help="share of daily bets for CORE rules")
-    ap.add_argument("--watch", type=float, default=0.25, help="share for WATCH rules; the rest explores")
+    ap.add_argument("--watch", type=float, default=0.35, help="share for WATCH rules")
+    ap.add_argument("--max-explore", type=int, default=20, help="max exploration bets per day")
     ap.add_argument("--max-hours", type=int, default=72)
     ap.add_argument("--bankroll", type=float, default=1_000, help="starting cash (first run only)")
     ap.add_argument("--bet-pct", type=float, default=0.002, help="stake per bet as share of equity")
@@ -275,7 +281,7 @@ def main():
     if a.cmd in ("run", "settle"):
         df = settle(df)
     if a.cmd in ("run", "predict"):
-        df = predict(df, a.max_bets, a.min_vol, a.core, a.watch, a.max_hours, a.bet_pct, acc)
+        df = predict(df, a.max_bets, a.min_vol, a.core, a.watch, a.max_hours, a.bet_pct, acc, a.max_explore)
     if a.cmd != "report":
         save(df)
     report(df, acc)

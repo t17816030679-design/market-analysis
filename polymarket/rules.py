@@ -14,8 +14,8 @@ def _fav(p):
 
 
 def politics_fav(m: Market, p: float, hrs: float):
-    """Politics/Mentions: buy the favorite at 55-95c, 3-48h before. Long shots here are overbet."""
-    if m.top != "Politics" or not 3 <= hrs <= 48:
+    """Politics/Mentions: buy the favorite at 55-95c, 3-72h before. Long shots here are overbet."""
+    if m.top != "Politics" or not 3 <= hrs <= 72:
         return None
     side, q = _fav(p)
     return side if 0.55 <= q <= 0.95 else None
@@ -43,5 +43,15 @@ def economy_no(m: Market, p: float, hrs: float):
     return 1 if 0.05 <= 1 - p <= 0.95 else None
 
 
+def fav_70_85_nonsports(m: Market, p: float, hrs: float):
+    """Buy 70-85c favorites outside sports/esports, 3-72h out. Best base strategy live (12-10..12-14)."""
+    if m.top in ("Sports", "Esports") or not 3 <= hrs <= 72:
+        return None
+    side, q = _fav(p)
+    return side if 0.70 <= q <= 0.85 else None
+
+
 CORE = {"R_politics_fav": politics_fav}
-WATCH = {"R_sports_dog_us": sports_dog_us, "R_crypto_no_far": crypto_no_far, "R_economy_no": economy_no}
+WATCH = {"R_economy_no": economy_no, "R_fav_70_85": fav_70_85_nonsports}
+# Retired 2026-12-14 after live paper results: sports_dog_us (4/4 lost; sports dogs 4 wins in 35),
+# crypto_no_far (20 bets, -16%). Kept above for reference.
